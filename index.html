@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-powered drug repurposing platform - Accelerate pharmaceutical R&D with multi-agent AI system">
+  <title>AI Drug Repurposing Platform | Accelerate R&D with AI</title>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container header__container">
+      <a href="/" class="header__logo">
+        <div class="header__logo-icon">AI</div>
+        <span>Drug Repurpose AI</span>
+      </a>
+      
+      <nav class="header__nav" id="mainNav">
+        <a href="/" class="header__nav-link header__nav-link--active">Home</a>
+        <a href="/input" class="header__nav-link">Start Analysis</a>
+        <a href="/prototype-screens" class="header__nav-link">Demo</a>
+        <a href="/admin" class="header__nav-link">Admin</a>
+        <a href="input.html" class="btn btn--primary btn--sm">Get Started</a>
+      </nav>
+      
+      <button class="header__menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span class="header__menu-icon"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="badge badge--accent">
+            <i class="fas fa-sparkles"></i>
+            EY TechAthon 6.0 Winner
+          </span>
+        </div>
+        
+        <h1 class="hero__title">
+          Accelerate Drug Discovery with
+          <span class="hero__title-gradient">Agentic AI</span>
+        </h1>
+        
+        <p class="hero__description">
+          Transform months of pharmaceutical research into minutes. Our multi-agent AI system 
+          automatically searches biomedical literature, clinical trials, patents, and market data 
+          to uncover hidden drug repurposing opportunities.
+        </p>
+        
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <div class="hero__stat-value">90%</div>
+            <div class="hero__stat-label">Time Reduction</div>
+          </div>
+          <div class="hero__stat">
+            <div class="hero__stat-value">10-15</div>
+            <div class="hero__stat-label">Years → Minutes</div>
+          </div>
+          <div class="hero__stat">
+            <div class="hero__stat-value">50-60%</div>
+            <div class="hero__stat-label">Cost Savings</div>
+          </div>
+        </div>
+        
+        <div class="hero__actions">
+          <a href="input.html" class="btn btn--primary btn--lg">
+            <i class="fas fa-rocket"></i>
+            Start Analysis Now
+          </a>
+          <a href="#features" class="btn btn--outline btn--lg">
+            <i class="fas fa-play-circle"></i>
+            Watch Demo
+          </a>
+        </div>
+        
+        <div class="hero__trust">
+          <p class="hero__trust-text">
+            <i class="fas fa-shield-alt"></i>
+            Powered by GPT-4 • CrewAI • PubMed • ClinicalTrials.gov
+          </p>
+        </div>
+      </div>
+      
+      <div class="hero__visual">
+        <div class="hero__image-container">
+          <img src="assets/images/hero-illustration.svg" alt="AI Drug Repurposing Illustration" class="hero__image">
+          <div class="hero__floating-card hero__floating-card--1">
+            <i class="fas fa-brain"></i>
+            <span>AI Analysis</span>
+          </div>
+          <div class="hero__floating-card hero__floating-card--2">
+            <i class="fas fa-flask"></i>
+            <span>Drug Discovery</span>
+          </div>
+          <div class="hero__floating-card hero__floating-card--3">
+            <i class="fas fa-chart-line"></i>
+            <span>Market Insights</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="features__header">
+        <span class="badge badge--primary">Core Capabilities</span>
+        <h2 class="features__title">Multi-Agent AI System</h2>
+        <p class="features__description">
+          Our platform orchestrates specialized AI agents that work together to provide 
+          comprehensive drug repurposing insights in real-time.
+        </p>
+      </div>
+      
+      <div class="features__grid">
+        <!-- Literature Agent -->
+        <div class="card features__card">
+          <div class="card__icon card__icon--primary">
+            <i class="fas fa-book-medical"></i>
+          </div>
+          <h3 class="card__title">Literature Mining</h3>
+          <p class="card__body">
+            Automatically searches PubMed and biomedical journals for relevant research papers, 
+            extracting key findings and therapeutic connections across thousands of publications.
+          </p>
+          <div class="features__card-meta">
+            <span class="chip">
+              <i class="fas fa-database"></i>
+              PubMed API
+            </span>
+            <span class="chip">
+              <i class="fas fa-file-alt"></i>
+              30M+ Papers
+            </span>
+          </div>
+        </div>
+
+        <!-- Clinical Trials Agent -->
+        <div class="card features__card">
+          <div class="card__icon card__icon--accent">
+            <i class="fas fa-vial"></i>
+          </div>
+          <h3 class="card__title">Clinical Trials Scanner</h3>
+          <p class="card__body">
+            Monitors ClinicalTrials.gov for ongoing and completed studies, identifying trial outcomes, 
+            patient populations, and potential repurposing opportunities.
+          </p>
+          <div class="features__card-meta">
+            <span class="chip">
+              <i class="fas fa-microscope"></i>
+              ClinicalTrials.gov
+            </span>
+            <span class="chip">
+              <i class="fas fa-check-circle"></i>
+              Real-time Data
+            </span>
+          </div>
+        </div>
+
+        <!-- Patent Agent -->
+        <div class="card features__card">
+          <div class="card__icon card__icon--success">
+            <i class="fas fa-gavel"></i>
+          </div>
+          <h3 class="card__title">Patent Intelligence</h3>
+          <p class="card__body">
+            Analyzes USPTO patent databases to assess intellectual property risks, identify 
+            similar compounds, and evaluate freedom-to-operate for repurposing candidates.
+          </p>
+          <div class="features__card-meta">
+            <span class="chip">
+              <i class="fas fa-balance-scale"></i>
+              USPTO Database
+            </span>
+            <span class="chip">
+              <i class="fas fa-exclamation-triangle"></i>
+              Risk Analysis
+            </span>
+          </div>
+        </div>
+
+        <!-- Market Agent -->
+        <div class="card features__card">
+          <div class="card__icon card__icon--primary">
+            <i class="fas fa-chart-pie"></i>
+          </div>
+          <h3 class="card__title">Market Analysis</h3>
+          <p class="card__body">
+            Evaluates commercial viability by analyzing unmet medical needs, competitive landscapes, 
+            and market opportunities for repurposed drug candidates.
+          </p>
+          <div class="features__card-meta">
+            <span class="chip">
+              <i class="fas fa-dollar-sign"></i>
+              Market Data
+            </span>
+            <span class="chip">
+              <i class="fas fa-users"></i>
+              Patient Insights
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="workflow">
+    <div class="container">
+      <div class="workflow__header">
+        <span class="badge badge--accent">Simple Process</span>
+        <h2 class="workflow__title">How It Works</h2>
+        <p class="workflow__description">
+          Get comprehensive drug repurposing insights in three simple steps
+        </p>
+      </div>
+      
+      <div class="workflow__steps">
+        <div class="workflow__step">
+          <div class="workflow__step-number">1</div>
+          <div class="workflow__step-icon">
+            <i class="fas fa-edit"></i>
+          </div>
+          <h3 class="workflow__step-title">Enter Your Query</h3>
+          <p class="workflow__step-description">
+            Simply input the drug name and optionally specify disease conditions or therapeutic areas of interest.
+          </p>
+        </div>
+        
+        <div class="workflow__arrow">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+        
+        <div class="workflow__step">
+          <div class="workflow__step-number">2</div>
+          <div class="workflow__step-icon">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <h3 class="workflow__step-title">AI Agents Analyze</h3>
+          <p class="workflow__step-description">
+            Our multi-agent system searches across literature, trials, patents, and market data in parallel.
+          </p>
+        </div>
+        
+        <div class="workflow__arrow">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+        
+        <div class="workflow__step">
+          <div class="workflow__step-number">3</div>
+          <div class="workflow__step-icon">
+            <i class="fas fa-file-download"></i>
+          </div>
+          <h3 class="workflow__step-title">Get Actionable Report</h3>
+          <p class="workflow__step-description">
+            Receive a comprehensive report with evidence, charts, and recommendations ready for R&D decisions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Section -->
+  <section class="impact">
+    <div class="container">
+      <div class="impact__content">
+        <div class="impact__text">
+          <span class="badge badge--success">Real-World Impact</span>
+          <h2 class="impact__title">Transforming Pharmaceutical R&D</h2>
+          <p class="impact__description">
+            Drug repurposing offers a faster, safer, and more cost-effective path to new treatments. 
+            Our AI platform removes the manual bottleneck that has held back this promising approach.
+          </p>
+          
+          <div class="impact__benefits">
+            <div class="impact__benefit">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <strong>Faster Time to Market</strong>
+                <p>Reduce drug discovery timelines from 10-15 years to months</p>
+              </div>
+            </div>
+            <div class="impact__benefit">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <strong>Lower Development Costs</strong>
+                <p>Save 50-60% on early-stage R&D expenses</p>
+              </div>
+            </div>
+            <div class="impact__benefit">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <strong>Access to Rare Diseases</strong>
+                <p>Accelerate treatments for orphan and neglected diseases</p>
+              </div>
+            </div>
+            <div class="impact__benefit">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <strong>Data-Driven Decisions</strong>
+                <p>Make R&D decisions backed by comprehensive evidence</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="impact__visual">
+          <div class="impact__stat-card">
+            <div class="impact__stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="impact__stat-value">Minutes</div>
+            <div class="impact__stat-label">vs. Months of Manual Research</div>
+          </div>
+          
+          <div class="impact__stat-card">
+            <div class="impact__stat-icon">
+              <i class="fas fa-pills"></i>
+            </div>
+            <div class="impact__stat-value">1000s</div>
+            <div class="impact__stat-label">Drugs Analyzed Simultaneously</div>
+          </div>
+          
+          <div class="impact__stat-card">
+            <div class="impact__stat-icon">
+              <i class="fas fa-globe"></i>
+            </div>
+            <div class="impact__stat-value">Global</div>
+            <div class="impact__stat-label">Multi-Source Data Integration</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta__card">
+        <div class="cta__content">
+          <h2 class="cta__title">Ready to Accelerate Your Drug Discovery?</h2>
+          <p class="cta__description">
+            Start analyzing drug repurposing opportunities today with our AI-powered platform. 
+            No credit card required for demo.
+          </p>
+          <div class="cta__actions">
+            <a href="input.html" class="btn btn--primary btn--lg">
+              <i class="fas fa-rocket"></i>
+              Start Free Analysis
+            </a>
+            <a href="prototype-screens.html" class="btn btn--outline btn--lg" style="border-color: white; color: white;">
+              <i class="fas fa-video"></i>
+              View Demo Video
+            </a>
+          </div>
+        </div>
+        <div class="cta__visual">
+          <i class="fas fa-atom"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__container">
+        <div class="footer__section">
+          <div class="header__logo" style="margin-bottom: var(--space-4);">
+            <div class="header__logo-icon">AI</div>
+            <span>Drug Repurpose AI</span>
+          </div>
+          <p style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+            Accelerating pharmaceutical R&D with multi-agent AI systems. 
+            Built for EY TechAthon 6.0 by Mridul Kalra.
+          </p>
+        </div>
+        
+        <div class="footer__section">
+          <h4 class="footer__section-title">Platform</h4>
+          <ul class="footer__links">
+            <li><a href="input.html" class="footer__link">Start Analysis</a></li>
+            <li><a href="results.html" class="footer__link">View Results</a></li>
+            <li><a href="admin.html" class="footer__link">Admin Panel</a></li>
+            <li><a href="prototype-screens.html" class="footer__link">Documentation</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer__section">
+          <h4 class="footer__section-title">Resources</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">API Documentation</a></li>
+            <li><a href="#" class="footer__link">Research Papers</a></li>
+            <li><a href="#" class="footer__link">Case Studies</a></li>
+            <li><a href="prototype-screens.html" class="footer__link">Demo Video</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer__section">
+          <h4 class="footer__section-title">Contact</h4>
+          <ul class="footer__links">
+            <li><a href="mailto:mridul@example.com" class="footer__link">
+              <i class="fas fa-envelope"></i> Email Team
+            </a></li>
+            <li><a href="https://github.com" class="footer__link" target="_blank">
+              <i class="fab fa-github"></i> GitHub Repo
+            </a></li>
+            <li><a href="https://linkedin.com" class="footer__link" target="_blank">
+              <i class="fab fa-linkedin"></i> LinkedIn
+            </a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer__bottom">
+        <p class="footer__copyright">
+          © 2025 AI Drug Repurpose Platform. EY TechAthon 6.0 Submission.
+        </p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="#" class="footer__social-link" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+  
+  <style>
+    /* Hero Section Styles */
+    .hero {
+      padding: var(--space-20) 0 var(--space-16);
+      background: linear-gradient(135deg, #F0F9FF 0%, #F8FAFC 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.1), transparent 70%);
+      pointer-events: none;
+    }
+    
+    .hero__content {
+      max-width: 800px;
+      text-align: center;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hero__badge {
+      margin-bottom: var(--space-6);
+      animation: slideInRight 0.6s ease-out;
+    }
+    
+    .hero__title {
+      font-size: var(--font-size-5xl);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: var(--space-6);
+      animation: slideUp 0.6s ease-out 0.1s both;
+    }
+    
+    .hero__title-gradient {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero__description {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-8);
+      line-height: 1.6;
+      animation: slideUp 0.6s ease-out 0.2s both;
+    }
+    
+    .hero__stats {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-12);
+      margin-bottom: var(--space-8);
+      animation: slideUp 0.6s ease-out 0.3s both;
+    }
+    
+    .hero__stat {
+      text-align: center;
+    }
+    
+    .hero__stat-value {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-4xl);
+      font-weight: 800;
+      color: var(--color-primary);
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+    
+    .hero__stat-label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+    
+    .hero__actions {
+      display: flex;
+      gap: var(--space-4);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-6);
+      animation: slideUp 0.6s ease-out 0.4s both;
+    }
+    
+    .hero__trust {
+      animation: slideUp 0.6s ease-out 0.5s both;
+    }
+    
+    .hero__trust-text {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+    
+    .hero__visual {
+      margin-top: var(--space-12);
+      position: relative;
+      display: none; /* Hidden by default, shown with custom image */
+    }
+    
+    .hero__floating-card {
+      position: absolute;
+      background: white;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 600;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .hero__floating-card--1 { top: 10%; left: 10%; animation-delay: 0s; }
+    .hero__floating-card--2 { top: 50%; right: 10%; animation-delay: 1s; }
+    .hero__floating-card--3 { bottom: 10%; left: 20%; animation-delay: 2s; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    /* Features Section */
+    .features {
+      padding: var(--space-20) 0;
+    }
+    
+    .features__header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto var(--space-12);
+    }
+    
+    .features__title {
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+    
+    .features__description {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+    }
+    
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-6);
+    }
+    
+    .features__card {
+      transition: all var(--transition-base);
+    }
+    
+    .features__card-meta {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      margin-top: var(--space-4);
+    }
+    
+    /* Workflow Section */
+    .workflow {
+      padding: var(--space-20) 0;
+      background: var(--color-bg-primary);
+    }
+    
+    .workflow__header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto var(--space-12);
+    }
+    
+    .workflow__title {
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+    
+    .workflow__description {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+    }
+    
+    .workflow__steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-8);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .workflow__step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+    
+    .workflow__step-number {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 32px;
+      height: 32px;
+      background: var(--color-primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: var(--font-size-sm);
+      z-index: 1;
+    }
+    
+    .workflow__step-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-4);
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-3xl);
+      color: white;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .workflow__step-title {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--space-3);
+    }
+    
+    .workflow__step-description {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+    }
+    
+    .workflow__arrow {
+      font-size: var(--font-size-2xl);
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+    
+    /* Impact Section */
+    .impact {
+      padding: var(--space-20) 0;
+      background: linear-gradient(135deg, #F0F9FF 0%, #EFF6FF 100%);
+    }
+    
+    .impact__content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+      align-items: center;
+    }
+    
+    .impact__title {
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+    
+    .impact__description {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-6);
+    }
+    
+    .impact__benefits {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    
+    .impact__benefit {
+      display: flex;
+      gap: var(--space-3);
+      align-items: start;
+    }
+    
+    .impact__benefit i {
+      color: var(--color-success);
+      font-size: var(--font-size-xl);
+      flex-shrink: 0;
+    }
+    
+    .impact__benefit strong {
+      display: block;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-1);
+    }
+    
+    .impact__benefit p {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+      margin: 0;
+    }
+    
+    .impact__visual {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+    
+    .impact__stat-card {
+      background: white;
+      padding: var(--space-6);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      transition: all var(--transition-base);
+    }
+    
+    .impact__stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .impact__stat-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto var(--space-4);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-2xl);
+      color: white;
+    }
+    
+    .impact__stat-value {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-3xl);
+      font-weight: 800;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+    }
+    
+    .impact__stat-label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+    
+    /* CTA Section */
+    .cta {
+      padding: var(--space-20) 0;
+    }
+    
+    .cta__card {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      border-radius: var(--radius-2xl);
+      padding: var(--space-12);
+      box-shadow: var(--shadow-2xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-8);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta__card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+    
+    .cta__content {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .cta__title {
+      color: white;
+      font-size: var(--font-size-4xl);
+      margin-bottom: var(--space-4);
+    }
+    
+    .cta__description {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-6);
+    }
+    
+    .cta__actions {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    
+    .cta__visual {
+      font-size: 120px;
+      color: rgba(255, 255, 255, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+      .workflow__arrow {
+        display: none;
+      }
+      
+      .workflow__steps {
+        flex-direction: column;
+      }
+      
+      .impact__content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .hero {
+        padding: var(--space-12) 0;
+      }
+      
+      .hero__stats {
+        gap: var(--space-6);
+        flex-wrap: wrap;
+      }
+      
+      .hero__actions {
+        flex-direction: column;
+      }
+      
+      .hero__actions .btn {
+        width: 100%;
+      }
+      
+      .features__grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .cta__card {
+        flex-direction: column;
+        text-align: center;
+        padding: var(--space-8);
+      }
+      
+      .cta__visual {
+        font-size: 80px;
+      }
+      
+      .cta__actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .cta__actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</body>
+</html>

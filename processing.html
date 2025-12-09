@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI agents analyzing drug repurposing opportunities">
+  <title>Analysis in Progress | AI Drug Repurposing Platform</title>
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container header__container">
+      <a href="/" class="header__logo">
+        <div class="header__logo-icon">AI</div>
+        <span>Drug Repurpose AI</span>
+      </a>
+      
+      <nav class="header__nav" id="mainNav">
+        <a href="/" class="header__nav-link">Home</a>
+        <a href="/input" class="header__nav-link">Start Analysis</a>
+        <a href="/prototype-screens" class="header__nav-link">Demo</a>
+        <a href="/admin" class="header__nav-link">Admin</a>
+      </nav>
+      
+      <button class="header__menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span class="header__menu-icon"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="processing-page">
+    <div class="container">
+      
+      <!-- Query Info -->
+      <div class="query-info">
+        <div class="query-info__header">
+          <h1 class="query-info__title">
+            Analyzing: <span id="drugNameDisplay">Loading...</span>
+          </h1>
+          <div class="query-info__meta">
+            <span class="badge badge--info" id="depthBadge">Standard Analysis</span>
+            <span class="badge badge--accent" id="diseaseBadge" style="display: none;"></span>
+          </div>
+        </div>
+        
+        <div class="query-info__progress">
+          <div class="progress">
+            <div class="progress__bar" id="overallProgress"></div>
+          </div>
+          <div class="query-info__status">
+            <span id="statusText">Initializing AI agents...</span>
+            <span id="timeEstimate" class="text-muted">Estimated time: 5 minutes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Stepper -->
+      <div class="agent-stepper">
+        <h2 class="agent-stepper__title">
+          <i class="fas fa-robot"></i>
+          Multi-Agent System Status
+        </h2>
+        
+        <div class="agent-stepper__list">
+          
+          <!-- Literature Agent -->
+          <div class="agent-step" data-agent="literature">
+            <div class="agent-step__indicator">
+              <div class="agent-step__number">1</div>
+              <div class="agent-step__line"></div>
+            </div>
+            <div class="agent-step__content">
+              <div class="agent-step__header">
+                <div class="agent-step__icon">
+                  <i class="fas fa-book-medical"></i>
+                </div>
+                <div class="agent-step__info">
+                  <h3 class="agent-step__name">Literature Mining Agent</h3>
+                  <p class="agent-step__desc">Searching PubMed and biomedical journals</p>
+                </div>
+                <div class="agent-step__status">
+                  <span class="badge badge--info">Queued</span>
+                </div>
+              </div>
+              <div class="agent-step__loader" style="display: none;">
+                <div class="spinner spinner--sm"></div>
+                <span class="agent-step__loader-text">Processing...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clinical Trials Agent -->
+          <div class="agent-step" data-agent="trials">
+            <div class="agent-step__indicator">
+              <div class="agent-step__number">2</div>
+              <div class="agent-step__line"></div>
+            </div>
+            <div class="agent-step__content">
+              <div class="agent-step__header">
+                <div class="agent-step__icon">
+                  <i class="fas fa-vial"></i>
+                </div>
+                <div class="agent-step__info">
+                  <h3 class="agent-step__name">Clinical Trials Scanner</h3>
+                  <p class="agent-step__desc">Monitoring ClinicalTrials.gov database</p>
+                </div>
+                <div class="agent-step__status">
+                  <span class="badge badge--info">Queued</span>
+                </div>
+              </div>
+              <div class="agent-step__loader" style="display: none;">
+                <div class="spinner spinner--sm"></div>
+                <span class="agent-step__loader-text">Processing...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Patent Agent -->
+          <div class="agent-step" data-agent="patents">
+            <div class="agent-step__indicator">
+              <div class="agent-step__number">3</div>
+              <div class="agent-step__line"></div>
+            </div>
+            <div class="agent-step__content">
+              <div class="agent-step__header">
+                <div class="agent-step__icon">
+                  <i class="fas fa-gavel"></i>
+                </div>
+                <div class="agent-step__info">
+                  <h3 class="agent-step__name">Patent Intelligence Agent</h3>
+                  <p class="agent-step__desc">Analyzing USPTO patent database</p>
+                </div>
+                <div class="agent-step__status">
+                  <span class="badge badge--info">Queued</span>
+                </div>
+              </div>
+              <div class="agent-step__loader" style="display: none;">
+                <div class="spinner spinner--sm"></div>
+                <span class="agent-step__loader-text">Processing...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Market Agent -->
+          <div class="agent-step" data-agent="market">
+            <div class="agent-step__indicator">
+              <div class="agent-step__number">4</div>
+              <div class="agent-step__line"></div>
+            </div>
+            <div class="agent-step__content">
+              <div class="agent-step__header">
+                <div class="agent-step__icon">
+                  <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="agent-step__info">
+                  <h3 class="agent-step__name">Market Analysis Agent</h3>
+                  <p class="agent-step__desc">Evaluating commercial viability</p>
+                </div>
+                <div class="agent-step__status">
+                  <span class="badge badge--info">Queued</span>
+                </div>
+              </div>
+              <div class="agent-step__loader" style="display: none;">
+                <div class="spinner spinner--sm"></div>
+                <span class="agent-step__loader-text">Processing...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summarizer Agent -->
+          <div class="agent-step" data-agent="summarizer">
+            <div class="agent-step__indicator">
+              <div class="agent-step__number">5</div>
+            </div>
+            <div class="agent-step__content">
+              <div class="agent-step__header">
+                <div class="agent-step__icon">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <div class="agent-step__info">
+                  <h3 class="agent-step__name">AI Summarizer</h3>
+                  <p class="agent-step__desc">Synthesizing findings and generating report</p>
+                </div>
+                <div class="agent-step__status">
+                  <span class="badge badge--info">Queued</span>
+                </div>
+              </div>
+              <div class="agent-step__loader" style="display: none;">
+                <div class="spinner spinner--sm"></div>
+                <span class="agent-step__loader-text">Processing...</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Live Activity Log -->
+      <div class="activity-log">
+        <div class="activity-log__header">
+          <h3 class="activity-log__title">
+            <i class="fas fa-terminal"></i>
+            Live Activity Log
+          </h3>
+          <button class="btn btn--ghost btn--sm" id="toggleLog">
+            <i class="fas fa-chevron-up"></i>
+            Collapse
+          </button>
+        </div>
+        <div class="activity-log__content" id="activityLogContent">
+          <div class="activity-log__entries" id="logEntries">
+            <div class="log-entry log-entry--system">
+              <span class="log-entry__time">[00:00]</span>
+              <span class="log-entry__text">System initialized. Starting multi-agent analysis...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="processing-actions">
+        <button class="btn btn--danger" id="cancelBtn">
+          <i class="fas fa-times"></i>
+          Cancel Analysis
+        </button>
+        <button class="btn btn--outline" id="pauseBtn" style="display: none;">
+          <i class="fas fa-pause"></i>
+          Pause
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/agents.js"></script>
+  
+  <style>
+    .processing-page {
+      padding: var(--space-8) 0;
+      min-height: 80vh;
+    }
+
+    /* Query Info */
+    .query-info {
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .query-info__header {
+      margin-bottom: var(--space-6);
+    }
+
+    .query-info__title {
+      font-size: var(--font-size-3xl);
+      margin-bottom: var(--space-3);
+    }
+
+    .query-info__title span {
+      color: var(--color-primary);
+    }
+
+    .query-info__meta {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .query-info__progress {
+      margin-top: var(--space-6);
+    }
+
+    .query-info__status {
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--space-3);
+      font-size: var(--font-size-sm);
+    }
+
+    #statusText {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    /* Agent Stepper */
+    .agent-stepper {
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .agent-stepper__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+      color: var(--color-text-primary);
+    }
+
+    .agent-stepper__list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .agent-step {
+      display: flex;
+      gap: var(--space-4);
+      position: relative;
+    }
+
+    .agent-step__indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .agent-step__number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: var(--font-size-lg);
+      transition: all var(--transition-base);
+      border: 3px solid var(--color-border);
+    }
+
+    .agent-step__line {
+      width: 3px;
+      flex: 1;
+      background: var(--color-border);
+      margin: var(--space-2) 0;
+      transition: all var(--transition-base);
+    }
+
+    .agent-step:last-child .agent-step__line {
+      display: none;
+    }
+
+    .agent-step__content {
+      flex: 1;
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      border: 2px solid var(--color-border);
+      transition: all var(--transition-base);
+    }
+
+    .agent-step__header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .agent-step__icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--color-bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-xl);
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+      transition: all var(--transition-base);
+    }
+
+    .agent-step__info {
+      flex: 1;
+    }
+
+    .agent-step__name {
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+      color: var(--color-text-primary);
+    }
+
+    .agent-step__desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+
+    .agent-step__loader {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border-light);
+    }
+
+    .agent-step__loader-text {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      font-style: italic;
+    }
+
+    /* Agent States */
+    .agent-step--active .agent-step__number {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      color: white;
+      border-color: var(--color-primary);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .agent-step--active .agent-step__content {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .agent-step--active .agent-step__icon {
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+      color: white;
+    }
+
+    .agent-step--completed .agent-step__number {
+      background: var(--color-success);
+      color: white;
+      border-color: var(--color-success);
+    }
+
+    .agent-step--completed .agent-step__line {
+      background: var(--color-success);
+    }
+
+    .agent-step--completed .agent-step__icon {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--color-success);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Activity Log */
+    .activity-log {
+      background: var(--color-text-primary);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: var(--space-8);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .activity-log__header {
+      padding: var(--space-5);
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .activity-log__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      color: white;
+      font-size: var(--font-size-lg);
+      margin: 0;
+    }
+
+    .activity-log__header .btn {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .activity-log__header .btn:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .activity-log__content {
+      max-height: 400px;
+      overflow-y: auto;
+      padding: var(--space-5);
+      font-family: 'Courier New', monospace;
+      font-size: var(--font-size-sm);
+      transition: max-height var(--transition-slow);
+    }
+
+    .activity-log__content--collapsed {
+      max-height: 0;
+      padding: 0;
+    }
+
+    .activity-log__entries {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .log-entry {
+      display: flex;
+      gap: var(--space-3);
+      color: rgba(255, 255, 255, 0.8);
+      animation: slideInRight 0.3s ease-out;
+    }
+
+    .log-entry__time {
+      color: rgba(255, 255, 255, 0.5);
+      flex-shrink: 0;
+    }
+
+    .log-entry__text {
+      flex: 1;
+    }
+
+    .log-entry--success {
+      color: #10B981;
+    }
+
+    .log-entry--warning {
+      color: #F59E0B;
+    }
+
+    .log-entry--error {
+      color: #EF4444;
+    }
+
+    .log-entry--system {
+      color: #3B82F6;
+    }
+
+    /* Processing Actions */
+    .processing-actions {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-4);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .query-info,
+      .agent-stepper {
+        padding: var(--space-5);
+      }
+
+      .agent-step__header {
+        flex-wrap: wrap;
+      }
+
+      .agent-step__status {
+        width: 100%;
+        margin-top: var(--space-2);
+      }
+
+      .activity-log__content {
+        max-height: 300px;
+      }
+    }
+  </style>
+
+  <script>
+    // Load query from session storage
+    const query = JSON.parse(sessionStorage.getItem('analysisQuery') || '{}');
+    
+    // Display query info
+    document.getElementById('drugNameDisplay').textContent = query.drugName || 'Unknown Drug';
+    
+    if (query.disease) {
+      const diseaseBadge = document.getElementById('diseaseBadge');
+      diseaseBadge.textContent = query.disease;
+      diseaseBadge.style.display = 'inline-flex';
+    }
+    
+    // Set depth badge
+    const depthMap = {
+      quick: 'Quick Scan (~2 min)',
+      standard: 'Standard Analysis (~5 min)',
+      deep: 'Deep Research (~10 min)'
+    };
+    document.getElementById('depthBadge').textContent = depthMap[query.depth] || 'Standard Analysis';
+    
+    // Set estimated time
+    const timeMap = { quick: '2 minutes', standard: '5 minutes', deep: '10 minutes' };
+    document.getElementById('timeEstimate').textContent = `Estimated time: ${timeMap[query.depth] || '5 minutes'}`;
+    
+    // Start the agent simulation
+    startAgentSimulation(query);
+    
+    // Toggle log
+    document.getElementById('toggleLog').addEventListener('click', function() {
+      const content = document.getElementById('activityLogContent');
+      const icon = this.querySelector('i');
+      
+      if (content.classList.contains('activity-log__content--collapsed')) {
+        content.classList.remove('activity-log__content--collapsed');
+        icon.className = 'fas fa-chevron-up';
+        this.innerHTML = '<i class="fas fa-chevron-up"></i> Collapse';
+      } else {
+        content.classList.add('activity-log__content--collapsed');
+        icon.className = 'fas fa-chevron-down';
+        this.innerHTML = '<i class="fas fa-chevron-down"></i> Expand';
+      }
+    });
+    
+    // Cancel button
+    document.getElementById('cancelBtn').addEventListener('click', function() {
+      if (confirm('Are you sure you want to cancel this analysis?')) {
+        window.location.href = 'input.html';
+      }
+    });
+  </script>
+</body>
+</html>

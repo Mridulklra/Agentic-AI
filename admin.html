@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | AI Drug Repurposing Platform</title>
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  
+  <header class="header">
+    <div class="container header__container">
+      <a href="/" class="header__logo">
+        <div class="header__logo-icon">AI</div>
+        <span>Drug Repurpose AI</span>
+      </a>
+      
+      <nav class="header__nav" id="mainNav">
+        <a href="/" class="header__nav-link">Home</a>
+        <a href="/input" class="header__nav-link">Start Analysis</a>
+        <a href="/prototype-screens" class="header__nav-link">Demo</a>
+        <a href="/admin" class="header__nav-link header__nav-link--active">Admin</a>
+      </nav>
+      
+      <button class="header__menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span class="header__menu-icon"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="container">
+      
+      <div class="admin-header">
+        <h1 class="admin-header__title">
+          <i class="fas fa-cog"></i>
+          Admin Dashboard
+        </h1>
+        <div class="admin-header__actions">
+          <button class="btn btn--outline" onclick="clearAllData()">
+            <i class="fas fa-trash"></i>
+            Clear All Data
+          </button>
+          <label class="admin-header__toggle">
+            <input type="checkbox" id="mockModeToggle" checked>
+            <span>Mock Mode</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="admin-stats">
+        <div class="card admin-stat-card">
+          <div class="admin-stat-card__icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <div class="admin-stat-card__content">
+            <div class="admin-stat-card__value" id="totalQueries">0</div>
+            <div class="admin-stat-card__label">Total Queries</div>
+          </div>
+        </div>
+        
+        <div class="card admin-stat-card">
+          <div class="admin-stat-card__icon">
+            <i class="fas fa-save"></i>
+          </div>
+          <div class="admin-stat-card__content">
+            <div class="admin-stat-card__value" id="savedQueries">0</div>
+            <div class="admin-stat-card__label">Saved Queries</div>
+          </div>
+        </div>
+        
+        <div class="card admin-stat-card">
+          <div class="admin-stat-card__icon">
+            <i class="fas fa-pills"></i>
+          </div>
+          <div class="admin-stat-card__content">
+            <div class="admin-stat-card__value" id="uniqueDrugs">0</div>
+            <div class="admin-stat-card__label">Unique Drugs</div>
+          </div>
+        </div>
+        
+        <div class="card admin-stat-card">
+          <div class="admin-stat-card__icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="admin-stat-card__content">
+            <div class="admin-stat-card__value" id="avgTime">0s</div>
+            <div class="admin-stat-card__label">Avg. Analysis Time</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Queries Table -->
+      <div class="card admin-table-card">
+        <div class="admin-table-card__header">
+          <h2 class="admin-table-card__title">
+            <i class="fas fa-history"></i>
+            Recent Query History
+          </h2>
+          <button class="btn btn--ghost btn--sm" onclick="refreshQueries()">
+            <i class="fas fa-sync"></i>
+            Refresh
+          </button>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="admin-table" id="queriesTable">
+            <thead>
+              <tr>
+                <th>Drug Name</th>
+                <th>Disease/Condition</th>
+                <th>Depth</th>
+                <th>Timestamp</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="queriesTableBody">
+              <tr>
+                <td colspan="5" class="text-center text-muted">No queries found</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Saved Queries -->
+      <div class="card admin-table-card">
+        <div class="admin-table-card__header">
+          <h2 class="admin-table-card__title">
+            <i class="fas fa-bookmark"></i>
+            Saved Queries
+          </h2>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="admin-table" id="savedQueriesTable">
+            <thead>
+              <tr>
+                <th>Drug Name</th>
+                <th>Disease/Condition</th>
+                <th>Saved At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="savedQueriesTableBody">
+              <tr>
+                <td colspan="4" class="text-center text-muted">No saved queries</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- System Info -->
+      <div class="card admin-info-card">
+        <h2 class="admin-info-card__title">
+          <i class="fas fa-info-circle"></i>
+          System Information
+        </h2>
+        <div class="admin-info-grid">
+          <div class="admin-info-item">
+            <span class="admin-info-item__label">Mode</span>
+            <span class="admin-info-item__value badge badge--info" id="systemMode">Mock Mode</span>
+          </div>
+          <div class="admin-info-item">
+            <span class="admin-info-item__label">API Status</span>
+            <span class="admin-info-item__value badge badge--warning">Simulated</span>
+          </div>
+          <div class="admin-info-item">
+            <span class="admin-info-item__label">Version</span>
+            <span class="admin-info-item__value">v1.0.0 (Prototype)</span>
+          </div>
+          <div class="admin-info-item">
+            <span class="admin-info-item__label">Environment</span>
+            <span class="admin-info-item__value">Static Demo</span>
+          </div>
+        </div>
+        
+        <div class="alert alert--info" style="margin-top: var(--space-6);">
+          <i class="fas fa-info-circle alert__icon"></i>
+          <div class="alert__content">
+            <strong>Prototype Notice:</strong> This is a static demo running in mock mode. To connect real APIs (PubMed, ClinicalTrials.gov, USPTO), follow the integration guide in README.md.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2025 AI Drug Repurpose Platform</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  
+  <style>
+    .admin-page { padding: var(--space-8) 0; min-height: 70vh; }
+    
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-8);
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    
+    .admin-header__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin: 0;
+    }
+    
+    .admin-header__actions {
+      display: flex;
+      gap: var(--space-3);
+      align-items: center;
+    }
+    
+    .admin-header__toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      cursor: pointer;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--color-bg-tertiary);
+    }
+    
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+    
+    .admin-stat-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-6);
+    }
+    
+    .admin-stat-card__icon {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-2xl);
+      color: white;
+      flex-shrink: 0;
+    }
+    
+    .admin-stat-card__value {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-3xl);
+      font-weight: 800;
+      color: var(--color-text-primary);
+    }
+    
+    .admin-stat-card__label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+    }
+    
+    .admin-table-card {
+      margin-bottom: var(--space-8);
+    }
+    
+    .admin-table-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+    
+    .admin-table-card__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin: 0;
+    }
+    
+    .table-responsive {
+      overflow-x: auto;
+    }
+    
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .admin-table th,
+    .admin-table td {
+      padding: var(--space-4);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    .admin-table th {
+      font-weight: 600;
+      color: var(--color-text-primary);
+      background: var(--color-bg-secondary);
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .admin-table td {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+    }
+    
+    .admin-table tbody tr:hover {
+      background: var(--color-bg-secondary);
+    }
+    
+    .admin-info-card {
+      padding: var(--space-8);
+    }
+    
+    .admin-info-card__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+    
+    .admin-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-6);
+    }
+    
+    .admin-info-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    
+    .admin-info-item__label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+    
+    .admin-info-item__value {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+  </style>
+
+  <script>
+    // Load admin data
+    function loadAdminData() {
+      const recentSearches = JSON.parse(localStorage.getItem('recentSearches') || '[]');
+      const savedQueries = JSON.parse(localStorage.getItem('savedQueries') || '[]');
+      
+      // Update stats
+      document.getElementById('totalQueries').textContent = recentSearches.length;
+      document.getElementById('savedQueries').textContent = savedQueries.length;
+      
+      const uniqueDrugs = new Set(recentSearches.map(q => q.drugName)).size;
+      document.getElementById('uniqueDrugs').textContent = uniqueDrugs;
+      
+      // Load recent queries table
+      const tbody = document.getElementById('queriesTableBody');
+      if (recentSearches.length > 0) {
+        tbody.innerHTML = recentSearches.map(q => `
+          <tr>
+            <td><strong>${q.drugName}</strong></td>
+            <td>${q.disease || '-'}</td>
+            <td><span class="badge badge--info">${q.depth}</span></td>
+            <td>${new Date(q.timestamp).toLocaleString()}</td>
+            <td>
+              <button class="btn btn--ghost btn--sm" onclick="rerunQuery('${q.drugName}', '${q.disease}', '${q.depth}')">
+                <i class="fas fa-redo"></i> Rerun
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+      
+      // Load saved queries table
+      const savedTbody = document.getElementById('savedQueriesTableBody');
+      if (savedQueries.length > 0) {
+        savedTbody.innerHTML = savedQueries.map(q => `
+          <tr>
+            <td><strong>${q.drugName}</strong></td>
+            <td>${q.disease || '-'}</td>
+            <td>${new Date(q.savedAt).toLocaleString()}</td>
+            <td>
+              <button class="btn btn--ghost btn--sm" onclick="rerunQuery('${q.drugName}', '${q.disease}', '${q.depth}')">
+                <i class="fas fa-play"></i> Run
+              </button>
+              <button class="btn btn--ghost btn--sm" onclick="deleteSaved('${q.id}')">
+                <i class="fas fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+    
+    function rerunQuery(drug, disease, depth) {
+      const query = { drugName: drug, disease: disease || '', depth: depth || 'standard' };
+      sessionStorage.setItem('analysisQuery', JSON.stringify(query));
+      window.location.href = '/processing';
+    }
+    
+    function deleteSaved(id) {
+      let saved = JSON.parse(localStorage.getItem('savedQueries') || '[]');
+      saved = saved.filter(q => q.id !== id);
+      localStorage.setItem('savedQueries', JSON.stringify(saved));
+      loadAdminData();
+      utils.showToast('Query deleted', 'success');
+    }
+    
+    function clearAllData() {
+      if (confirm('Are you sure you want to clear all data? This cannot be undone.')) {
+        localStorage.clear();
+        sessionStorage.clear();
+        loadAdminData();
+        utils.showToast('All data cleared', 'success');
+      }
+    }
+    
+    function refreshQueries() {
+      loadAdminData();
+      utils.showToast('Data refreshed', 'success');
+    }
+    
+    // Mock mode toggle
+    document.getElementById('mockModeToggle').addEventListener('change', function() {
+      const mode = this.checked ? 'Mock Mode' : 'API Mode';
+      document.getElementById('systemMode').textContent = mode;
+      localStorage.setItem('apiMode', this.checked ? 'mock' : 'real');
+      utils.showToast(`Switched to ${mode}`, 'info');
+    });
+    
+    // Load on page load
+    loadAdminData();
+  </script>
+</body>
+</html>

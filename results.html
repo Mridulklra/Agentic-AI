@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Results | AI Drug Repurposing Platform</title>
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  
+  <header class="header">
+    <div class="container header__container">
+      <a href="/" class="header__logo">
+        <div class="header__logo-icon">AI</div>
+        <span>Drug Repurpose AI</span>
+      </a>
+      
+      <nav class="header__nav" id="mainNav">
+        <a href="/" class="header__nav-link">Home</a>
+        <a href="/input" class="header__nav-link">Start Analysis</a>
+        <a href="/prototype-screens" class="header__nav-link">Demo</a>
+        <a href="/admin" class="header__nav-link">Admin</a>
+      </nav>
+      
+      <button class="header__menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span class="header__menu-icon"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="results-page">
+    <div class="container">
+      
+      <!-- Page Header with Actions -->
+      <div class="results-header">
+        <div class="results-header__info">
+          <span class="badge badge--success">
+            <i class="fas fa-check-circle"></i>
+            Analysis Complete
+          </span>
+          <h1 class="results-header__title" id="resultsTitle">Drug Repurposing Analysis</h1>
+          <p class="results-header__meta">
+            <i class="fas fa-calendar"></i>
+            <span id="analysisDate">Loading...</span>
+          </p>
+        </div>
+        <div class="results-header__actions">
+          <button class="btn btn--primary" onclick="downloadReport('pdf')">
+            <i class="fas fa-file-pdf"></i>
+            Download PDF
+          </button>
+          <button class="btn btn--outline" onclick="downloadReport('json')">
+            <i class="fas fa-file-code"></i>
+            Export JSON
+          </button>
+          <button class="btn btn--ghost" onclick="saveQuery()">
+            <i class="fas fa-save"></i>
+            Save Query
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="card card--elevated summary-card">
+        <div class="summary-card__header">
+          <h2 class="summary-card__title">
+            <i class="fas fa-lightbulb"></i>
+            Executive Summary
+          </h2>
+          <div class="confidence-score">
+            <span class="confidence-score__label">Confidence Score</span>
+            <span class="confidence-score__value" id="confidenceScore">85%</span>
+          </div>
+        </div>
+        <p class="summary-card__text" id="summaryText">
+          Loading analysis summary...
+        </p>
+        <div class="summary-card__stats">
+          <div class="summary-stat">
+            <i class="fas fa-flask"></i>
+            <div>
+              <div class="summary-stat__value" id="opportunitiesCount">0</div>
+              <div class="summary-stat__label">Opportunities</div>
+            </div>
+          </div>
+          <div class="summary-stat">
+            <i class="fas fa-book"></i>
+            <div>
+              <div class="summary-stat__value" id="papersCount">0</div>
+              <div class="summary-stat__label">Papers Analyzed</div>
+            </div>
+          </div>
+          <div class="summary-stat">
+            <i class="fas fa-vial"></i>
+            <div>
+              <div class="summary-stat__value" id="trialsCount">0</div>
+              <div class="summary-stat__label">Clinical Trials</div>
+            </div>
+          </div>
+          <div class="summary-stat">
+            <i class="fas fa-gavel"></i>
+            <div>
+              <div class="summary-stat__value" id="patentsCount">0</div>
+              <div class="summary-stat__label">Patents Reviewed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Results Grid -->
+      <div class="results-grid">
+        
+        <!-- Left Column: Evidence -->
+        <div class="results-column">
+          <h2 class="results-section-title">
+            <i class="fas fa-file-alt"></i>
+            Key Evidence
+          </h2>
+          
+          <!-- Literature Evidence -->
+          <div class="card evidence-card">
+            <div class="evidence-card__header">
+              <h3 class="evidence-card__title">
+                <i class="fas fa-book-medical"></i>
+                Literature Findings
+              </h3>
+              <span class="badge badge--primary" id="litCount">0 papers</span>
+            </div>
+            <div id="literatureList" class="evidence-list">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Clinical Trials -->
+          <div class="card evidence-card">
+            <div class="evidence-card__header">
+              <h3 class="evidence-card__title">
+                <i class="fas fa-vial"></i>
+                Clinical Trials
+              </h3>
+              <span class="badge badge--accent" id="trialsCountBadge">0 trials</span>
+            </div>
+            <div id="trialsList" class="evidence-list">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Patents -->
+          <div class="card evidence-card">
+            <div class="evidence-card__header">
+              <h3 class="evidence-card__title">
+                <i class="fas fa-gavel"></i>
+                Patent Analysis
+              </h3>
+              <span class="badge badge--warning" id="patentRisk">Medium Risk</span>
+            </div>
+            <div id="patentsList" class="evidence-list">
+              <!-- Populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Charts & Insights -->
+        <div class="results-column">
+          <h2 class="results-section-title">
+            <i class="fas fa-chart-bar"></i>
+            Visual Insights
+          </h2>
+          
+          <!-- Evidence Strength Chart -->
+          <div class="card chart-card">
+            <h3 class="chart-card__title">Evidence Strength</h3>
+            <canvas id="evidenceChart"></canvas>
+          </div>
+
+          <!-- Trial Timeline -->
+          <div class="card chart-card">
+            <h3 class="chart-card__title">Clinical Trial Distribution</h3>
+            <canvas id="trialsChart"></canvas>
+          </div>
+
+          <!-- Market Opportunity -->
+          <div class="card chart-card">
+            <h3 class="chart-card__title">Market Analysis</h3>
+            <div class="market-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Target Population</span>
+                <span class="metric-value" id="targetPop">0M patients</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Unmet Need Score</span>
+                <div class="metric-bar">
+                  <div class="metric-bar__fill" id="unmetNeedBar" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Commercial Viability</span>
+                <div class="metric-bar">
+                  <div class="metric-bar__fill" id="commercialBar" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Market Opportunity</span>
+                <span class="metric-value badge badge--success" id="marketOpp">High</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Patent Risk -->
+          <div class="card chart-card">
+            <h3 class="chart-card__title">Patent Risk Assessment</h3>
+            <canvas id="patentChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Items -->
+      <div class="card action-items-card">
+        <h2 class="action-items__title">
+          <i class="fas fa-tasks"></i>
+          Recommended Next Steps
+        </h2>
+        <div class="action-items__grid">
+          <div class="action-item">
+            <i class="fas fa-check-circle action-item__icon"></i>
+            <div class="action-item__content">
+              <h4>Conduct Deeper Literature Review</h4>
+              <p>Review the top 50 papers identified for detailed mechanistic insights</p>
+            </div>
+          </div>
+          <div class="action-item">
+            <i class="fas fa-check-circle action-item__icon"></i>
+            <div class="action-item__content">
+              <h4>Evaluate Clinical Trial Data</h4>
+              <p>Analyze patient outcomes from completed Phase 2 and 3 trials</p>
+            </div>
+          </div>
+          <div class="action-item">
+            <i class="fas fa-check-circle action-item__icon"></i>
+            <div class="action-item__content">
+              <h4>Assess IP Landscape</h4>
+              <p>Consult with patent attorneys regarding freedom-to-operate</p>
+            </div>
+          </div>
+          <div class="action-item">
+            <i class="fas fa-check-circle action-item__icon"></i>
+            <div class="action-item__content">
+              <h4>Market Validation</h4>
+              <p>Engage with KOLs and patient advocacy groups for market insights</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Evidence Detail Modal -->
+  <div class="modal" id="evidenceModal">
+    <div class="modal__backdrop" onclick="closeModal()"></div>
+    <div class="modal__content">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modalTitle">Evidence Details</h3>
+        <button class="modal__close" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal__body" id="modalBody">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--outline" onclick="closeModal()">Close</button>
+        <button class="btn btn--primary">View Full Source</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2025 AI Drug Repurpose Platform</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="data/mock/metformin.json" type="application/json" id="mockDataMetformin"></script>
+  
+  <style>
+    .results-page { padding: var(--space-8) 0; }
+    
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: var(--space-8);
+      gap: var(--space-6);
+    }
+    
+    .results-header__title {
+      margin: var(--space-3) 0;
+    }
+    
+    .results-header__meta {
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .results-header__actions {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    
+    .summary-card {
+      margin-bottom: var(--space-8);
+    }
+    
+    .summary-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: var(--space-4);
+    }
+    
+    .summary-card__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin: 0;
+    }
+    
+    .confidence-score {
+      text-align: right;
+    }
+    
+    .confidence-score__label {
+      display: block;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-1);
+    }
+    
+    .confidence-score__value {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-3xl);
+      font-weight: 800;
+      color: var(--color-success);
+    }
+    
+    .summary-card__text {
+      font-size: var(--font-size-lg);
+      line-height: 1.7;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-6);
+    }
+    
+    .summary-card__stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--color-border);
+    }
+    
+    .summary-stat {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .summary-stat i {
+      font-size: var(--font-size-2xl);
+      color: var(--color-primary);
+    }
+    
+    .summary-stat__value {
+      font-family: var(--font-heading);
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+    
+    .summary-stat__label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+    }
+    
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+      margin-bottom: var(--space-8);
+    }
+    
+    .results-section-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+      color: var(--color-text-primary);
+    }
+    
+    .evidence-card {
+      margin-bottom: var(--space-6);
+    }
+    
+    .evidence-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-4);
+    }
+    
+    .evidence-card__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--font-size-lg);
+      margin: 0;
+    }
+    
+    .evidence-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    
+    .evidence-item {
+      padding: var(--space-4);
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--color-primary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .evidence-item:hover {
+      background: var(--color-bg-tertiary);
+      transform: translateX(4px);
+    }
+    
+    .evidence-item__title {
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+    }
+    
+    .evidence-item__snippet {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-2);
+    }
+    
+    .evidence-item__meta {
+      display: flex;
+      gap: var(--space-3);
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+    }
+    
+    .chart-card {
+      margin-bottom: var(--space-6);
+      min-height: 300px;
+    }
+    
+    .chart-card__title {
+      margin-bottom: var(--space-4);
+      font-size: var(--font-size-lg);
+    }
+    
+    .market-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+    
+    .metric-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    
+    .metric-label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      font-weight: 500;
+    }
+    
+    .metric-value {
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+    
+    .metric-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--color-bg-tertiary);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    
+    .metric-bar__fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      border-radius: var(--radius-full);
+      transition: width var(--transition-slow);
+    }
+    
+    .action-items-card {
+      padding: var(--space-8);
+    }
+    
+    .action-items__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+    
+    .action-items__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-6);
+    }
+    
+    .action-item {
+      display: flex;
+      gap: var(--space-4);
+      align-items: start;
+    }
+    
+    .action-item__icon {
+      color: var(--color-success);
+      font-size: var(--font-size-xl);
+      flex-shrink: 0;
+    }
+    
+    .action-item__content h4 {
+      font-size: var(--font-size-base);
+      margin-bottom: var(--space-2);
+      color: var(--color-text-primary);
+    }
+    
+    .action-item__content p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+    
+    @media (max-width: 1024px) {
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .results-header {
+        flex-direction: column;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .results-header__actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .results-header__actions .btn {
+        width: 100%;
+      }
+      
+      .summary-card__header {
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+    }
+  </style>
+
+  <script>
+    // Load and display results
+    loadResults();
+  </script>
+</body>
+</html>

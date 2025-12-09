@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Start your AI-powered drug repurposing analysis">
+  <title>Start Analysis | AI Drug Repurposing Platform</title>
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container header__container">
+      <a href="/" class="header__logo">
+        <div class="header__logo-icon">AI</div>
+        <span>Drug Repurpose AI</span>
+      </a>
+      
+      <nav class="header__nav" id="mainNav">
+        <a href="/" class="header__nav-link">Home</a>
+        <a href="/input" class="header__nav-link header__nav-link--active">Start Analysis</a>
+        <a href="/prototype-screens" class="header__nav-link">Demo</a>
+        <a href="/admin" class="header__nav-link">Admin</a>
+        <a href="input.html" class="btn btn--primary btn--sm">Get Started</a>
+      </nav>
+      
+      <button class="header__menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span class="header__menu-icon"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="input-page">
+    <div class="container container--narrow">
+      
+      <!-- Page Header -->
+      <div class="input-page__header">
+        <span class="badge badge--primary">
+          <i class="fas fa-search"></i>
+          Drug Repurposing Analysis
+        </span>
+        <h1 class="input-page__title">Start Your AI Analysis</h1>
+        <p class="input-page__description">
+          Enter a drug name to discover potential new therapeutic uses. Our multi-agent AI system 
+          will search across literature, clinical trials, patents, and market data in minutes.
+        </p>
+      </div>
+
+      <!-- Input Form Card -->
+      <div class="card card--elevated input-card">
+        <form id="drugAnalysisForm" class="input-form">
+          
+          <!-- Drug Name Input -->
+          <div class="form-group">
+            <label for="drugName" class="form-label form-label--required">
+              <i class="fas fa-pills"></i>
+              Drug Name
+            </label>
+            <input 
+              type="text" 
+              id="drugName" 
+              name="drugName" 
+              class="form-input" 
+              placeholder="e.g., Metformin, Aspirin, Ibuprofen"
+              required
+              autocomplete="off"
+            >
+            <span class="form-help">
+              Enter the generic or brand name of an FDA-approved drug
+            </span>
+          </div>
+
+          <!-- Disease/Condition (Optional) -->
+          <div class="form-group">
+            <label for="disease" class="form-label">
+              <i class="fas fa-stethoscope"></i>
+              Target Disease or Condition (Optional)
+            </label>
+            <input 
+              type="text" 
+              id="disease" 
+              name="disease" 
+              class="form-input" 
+              placeholder="e.g., Type 2 Diabetes, Cancer, Alzheimer's"
+              autocomplete="off"
+            >
+            <span class="form-help">
+              Specify a disease to focus the repurposing search
+            </span>
+          </div>
+
+          <!-- Additional Notes (Optional) -->
+          <div class="form-group">
+            <label for="notes" class="form-label">
+              <i class="fas fa-clipboard"></i>
+              Additional Research Notes (Optional)
+            </label>
+            <textarea 
+              id="notes" 
+              name="notes" 
+              class="form-textarea" 
+              placeholder="Any specific aspects you want to investigate? (e.g., mechanism of action, patient population, off-label uses)"
+              rows="3"
+            ></textarea>
+            <span class="form-help">
+              Provide context to help our AI agents focus the analysis
+            </span>
+          </div>
+
+          <!-- Search Depth -->
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-layer-group"></i>
+              Analysis Depth
+            </label>
+            <div class="search-depth">
+              <label class="search-depth__option">
+                <input type="radio" name="depth" value="quick" class="search-depth__radio">
+                <div class="search-depth__card">
+                  <div class="search-depth__header">
+                    <i class="fas fa-bolt"></i>
+                    <span class="search-depth__title">Quick Scan</span>
+                    <span class="badge badge--info">~2 min</span>
+                  </div>
+                  <p class="search-depth__desc">Literature and trials overview</p>
+                </div>
+              </label>
+
+              <label class="search-depth__option">
+                <input type="radio" name="depth" value="standard" class="search-depth__radio" checked>
+                <div class="search-depth__card search-depth__card--active">
+                  <div class="search-depth__header">
+                    <i class="fas fa-check-circle"></i>
+                    <span class="search-depth__title">Standard</span>
+                    <span class="badge badge--success">~5 min</span>
+                  </div>
+                  <p class="search-depth__desc">All agents with core analysis</p>
+                </div>
+              </label>
+
+              <label class="search-depth__option">
+                <input type="radio" name="depth" value="deep" class="search-depth__radio">
+                <div class="search-depth__card">
+                  <div class="search-depth__header">
+                    <i class="fas fa-microscope"></i>
+                    <span class="search-depth__title">Deep Research</span>
+                    <span class="badge badge--warning">~10 min</span>
+                  </div>
+                  <p class="search-depth__desc">Comprehensive with detailed evidence</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="input-form__actions">
+            <button type="submit" class="btn btn--primary btn--lg btn--full">
+              <i class="fas fa-rocket"></i>
+              Start AI Analysis
+            </button>
+            
+            <button type="button" id="useExampleBtn" class="btn btn--outline btn--full">
+              <i class="fas fa-flask"></i>
+              Use Example: Metformin
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Info Cards -->
+      <div class="info-section">
+        <h3 class="info-section__title">What to Expect</h3>
+        <div class="info-grid">
+          
+          <div class="info-card">
+            <div class="info-card__icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h4 class="info-card__title">AI Agents at Work</h4>
+            <p class="info-card__text">
+              Watch in real-time as specialized agents search literature, trials, patents, and market data
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card__icon">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <h4 class="info-card__title">Visual Insights</h4>
+            <p class="info-card__text">
+              Get evidence charts, trial timelines, and patent risk visualizations automatically generated
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card__icon">
+              <i class="fas fa-file-download"></i>
+            </div>
+            <h4 class="info-card__title">Exportable Report</h4>
+            <p class="info-card__text">
+              Download comprehensive reports in PDF or JSON format ready for your R&D team
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Recent Searches (if available) -->
+      <div class="recent-searches" id="recentSearches" style="display: none;">
+        <h3 class="recent-searches__title">
+          <i class="fas fa-history"></i>
+          Recent Searches
+        </h3>
+        <div class="recent-searches__list" id="recentSearchesList">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="faq-section">
+        <h3 class="faq-section__title">Frequently Asked Questions</h3>
+        
+        <div class="accordion__item">
+          <div class="accordion__header" onclick="toggleAccordion(this)">
+            <h4 class="accordion__title">What kind of drugs can I search?</h4>
+            <i class="fas fa-chevron-down accordion__icon"></i>
+          </div>
+          <div class="accordion__content">
+            <div class="accordion__body">
+              You can search any FDA-approved drug or compound with existing clinical data. 
+              The system works best with well-documented drugs that have established safety profiles.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <div class="accordion__header" onclick="toggleAccordion(this)">
+            <h4 class="accordion__title">How does the AI analysis work?</h4>
+            <i class="fas fa-chevron-down accordion__icon"></i>
+          </div>
+          <div class="accordion__content">
+            <div class="accordion__body">
+              Our system uses multiple specialized AI agents powered by GPT-4 and CrewAI. Each agent 
+              searches specific databases (PubMed, ClinicalTrials.gov, USPTO, market data) and a 
+              master agent synthesizes findings into actionable insights.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <div class="accordion__header" onclick="toggleAccordion(this)">
+            <h4 class="accordion__title">How accurate are the results?</h4>
+            <i class="fas fa-chevron-down accordion__icon"></i>
+          </div>
+          <div class="accordion__content">
+            <div class="accordion__body">
+              Results are based on peer-reviewed literature and official trial registries. However, 
+              all findings should be validated by qualified researchers and clinicians before making 
+              R&D decisions. This is a research tool, not medical advice.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <div class="accordion__header" onclick="toggleAccordion(this)">
+            <h4 class="accordion__title">Can I save and share my results?</h4>
+            <i class="fas fa-chevron-down accordion__icon"></i>
+          </div>
+          <div class="accordion__content">
+            <div class="accordion__body">
+              Yes! After analysis completes, you can export results as PDF reports or JSON data. 
+              You can also save queries to your account for quick re-runs with updated data.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__container">
+        <div class="footer__section">
+          <div class="header__logo" style="margin-bottom: var(--space-4);">
+            <div class="header__logo-icon">AI</div>
+            <span>Drug Repurpose AI</span>
+          </div>
+          <p style="color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+            Accelerating pharmaceutical R&D with multi-agent AI systems.
+          </p>
+        </div>
+        
+        <div class="footer__section">
+          <h4 class="footer__section-title">Platform</h4>
+          <ul class="footer__links">
+            <li><a href="input.html" class="footer__link">Start Analysis</a></li>
+            <li><a href="results.html" class="footer__link">View Results</a></li>
+            <li><a href="admin.html" class="footer__link">Admin Panel</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer__section">
+          <h4 class="footer__section-title">Resources</h4>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Documentation</a></li>
+            <li><a href="#" class="footer__link">API Access</a></li>
+            <li><a href="prototype-screens.html" class="footer__link">Demo Video</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer__section">
+          <h4 class="footer__section-title">Contact</h4>
+          <ul class="footer__links">
+            <li><a href="mailto:team@example.com" class="footer__link">
+              <i class="fas fa-envelope"></i> Email Team
+            </a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2025 AI Drug Repurpose Platform</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/ui.js"></script>
+  
+  <style>
+    .input-page {
+      padding: var(--space-12) 0;
+      min-height: 60vh;
+    }
+
+    .input-page__header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto var(--space-12);
+    }
+
+    .input-page__title {
+      font-size: var(--font-size-4xl);
+      margin: var(--space-4) 0;
+    }
+
+    .input-page__description {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    .input-card {
+      margin-bottom: var(--space-12);
+    }
+
+    .input-form {
+      max-width: 100%;
+    }
+
+    .input-form__actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+    }
+
+    /* Search Depth Selector */
+    .search-depth {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+
+    .search-depth__option {
+      cursor: pointer;
+    }
+
+    .search-depth__radio {
+      display: none;
+    }
+
+    .search-depth__card {
+      padding: var(--space-4);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition-fast);
+      background: var(--color-bg-primary);
+    }
+
+    .search-depth__card:hover {
+      border-color: var(--color-primary-light);
+      background: var(--color-bg-secondary);
+    }
+
+    .search-depth__radio:checked + .search-depth__card {
+      border-color: var(--color-primary);
+      background: rgba(14, 165, 233, 0.05);
+      box-shadow: var(--shadow-md);
+    }
+
+    .search-depth__header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .search-depth__header i {
+      color: var(--color-primary);
+      font-size: var(--font-size-lg);
+    }
+
+    .search-depth__title {
+      font-weight: 600;
+      font-size: var(--font-size-base);
+      color: var(--color-text-primary);
+      flex: 1;
+    }
+
+    .search-depth__desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin: 0;
+    }
+
+    /* Info Section */
+    .info-section {
+      margin-bottom: var(--space-12);
+    }
+
+    .info-section__title {
+      text-align: center;
+      margin-bottom: var(--space-6);
+      color: var(--color-text-primary);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .info-card {
+      text-align: center;
+      padding: var(--space-6);
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border-light);
+    }
+
+    .info-card__icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto var(--space-4);
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-2xl);
+      color: white;
+    }
+
+    .info-card__title {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-3);
+      color: var(--color-text-primary);
+    }
+
+    .info-card__text {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+
+    /* Recent Searches */
+    .recent-searches {
+      margin-bottom: var(--space-12);
+    }
+
+    .recent-searches__title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+      color: var(--color-text-primary);
+    }
+
+    .recent-searches__list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .recent-search-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4);
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-fast);
+    }
+
+    .recent-search-item:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .recent-search-item__info {
+      flex: 1;
+    }
+
+    .recent-search-item__drug {
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-1);
+    }
+
+    .recent-search-item__meta {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+    }
+
+    .recent-search-item__action {
+      padding: var(--space-2) var(--space-4);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      margin-bottom: var(--space-12);
+    }
+
+    .faq-section__title {
+      text-align: center;
+      margin-bottom: var(--space-6);
+      color: var(--color-text-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .search-depth {
+        grid-template-columns: 1fr;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script>
+    // Form submission handler
+    document.getElementById('drugAnalysisForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = {
+        drugName: document.getElementById('drugName').value.trim(),
+        disease: document.getElementById('disease').value.trim(),
+        notes: document.getElementById('notes').value.trim(),
+        depth: document.querySelector('input[name="depth"]:checked').value
+      };
+      
+      // Store in session storage
+      sessionStorage.setItem('analysisQuery', JSON.stringify(formData));
+      
+      // Save to recent searches
+      saveRecentSearch(formData);
+      
+      // Redirect to processing page
+      window.location.href = 'processing.html';
+    });
+
+    // Use example button
+    document.getElementById('useExampleBtn').addEventListener('click', function() {
+      document.getElementById('drugName').value = 'Metformin';
+      document.getElementById('disease').value = 'Type 2 Diabetes';
+      document.getElementById('notes').value = 'Investigate potential anti-aging and longevity benefits beyond diabetes treatment';
+    });
+
+    // Save recent search to localStorage
+    function saveRecentSearch(query) {
+      let recent = JSON.parse(localStorage.getItem('recentSearches') || '[]');
+      recent.unshift({
+        ...query,
+        timestamp: new Date().toISOString()
+      });
+      // Keep only last 5 searches
+      recent = recent.slice(0, 5);
+      localStorage.setItem('recentSearches', JSON.stringify(recent));
+    }
+
+    // Load recent searches on page load
+    function loadRecentSearches() {
+      const recent = JSON.parse(localStorage.getItem('recentSearches') || '[]');
+      if (recent.length > 0) {
+        const container = document.getElementById('recentSearches');
+        const list = document.getElementById('recentSearchesList');
+        container.style.display = 'block';
+        
+        list.innerHTML = recent.map(item => `
+          <div class="recent-search-item">
+            <div class="recent-search-item__info">
+              <div class="recent-search-item__drug">${item.drugName}</div>
+              <div class="recent-search-item__meta">
+                ${item.disease ? item.disease + ' • ' : ''}
+                ${new Date(item.timestamp).toLocaleDateString()}
+              </div>
+            </div>
+            <button class="btn btn--outline btn--sm recent-search-item__action" 
+                    onclick="loadSearch('${item.drugName}', '${item.disease}', '${item.notes}', '${item.depth}')">
+              <i class="fas fa-redo"></i>
+              Rerun
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function loadSearch(drug, disease, notes, depth) {
+      document.getElementById('drugName').value = drug;
+      document.getElementById('disease').value = disease || '';
+      document.getElementById('notes').value = notes || '';
+      document.querySelector(`input[name="depth"][value="${depth}"]`).checked = true;
+      
+      // Update card styling
+      document.querySelectorAll('.search-depth__card').forEach(card => {
+        card.classList.remove('search-depth__card--active');
+      });
+      document.querySelector(`input[name="depth"][value="${depth}"]`).nextElementSibling.classList.add('search-depth__card--active');
+      
+      // Scroll to form
+      document.getElementById('drugAnalysisForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Accordion toggle
+    function toggleAccordion(header) {
+      const item = header.parentElement;
+      const wasOpen = item.classList.contains('accordion__item--open');
+      
+      // Close all accordions
+      document.querySelectorAll('.accordion__item').forEach(i => {
+        i.classList.remove('accordion__item--open');
+      });
+      
+      // Open clicked one if it wasn't open
+      if (!wasOpen) {
+        item.classList.add('accordion__item--open');
+      }
+    }
+
+    // Handle depth selection visual update
+    document.querySelectorAll('.search-depth__radio').forEach(radio => {
+      radio.addEventListener('change', function() {
+        document.querySelectorAll('.search-depth__card').forEach(card => {
+          card.classList.remove('search-depth__card--active');
+        });
+        if (this.checked) {
+          this.nextElementSibling.classList.add('search-depth__card--active');
+        }
+      });
+    });
+
+    // Load recent searches on page load
+    loadRecentSearches();
+  </script>
+</body>
+</html>

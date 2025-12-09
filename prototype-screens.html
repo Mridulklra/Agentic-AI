@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo & Screenshots | AI Drug Repurposing Platform</title>
+  
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+</head>
+<body>
+  
+  <header class="header">
+    <div class="container header__container">
+      <a href="/" class="header__logo">
+        <div class="header__logo-icon">AI</div>
+        <span>Drug Repurpose AI</span>
+      </a>
+      
+      <nav class="header__nav" id="mainNav">
+        <a href="/" class="header__nav-link">Home</a>
+        <a href="/input" class="header__nav-link">Start Analysis</a>
+        <a href="/prototype-screens" class="header__nav-link header__nav-link--active">Demo</a>
+        <a href="/admin" class="header__nav-link">Admin</a>
+      </nav>
+      
+      <button class="header__menu-toggle" id="menuToggle">
+        <span class="header__menu-icon"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="demo-page">
+    <div class="container">
+      
+      <div class="demo-header">
+        <span class="badge badge--accent">
+          <i class="fas fa-video"></i>
+          Demo & Showcase
+        </span>
+        <h1 class="demo-header__title">Platform Demo & Screenshots</h1>
+        <p class="demo-header__description">
+          Watch our AI-powered drug repurposing platform in action. See how multi-agent analysis 
+          discovers new therapeutic opportunities in minutes.
+        </p>
+      </div>
+
+      <!-- Demo Video Section -->
+      <div class="card card--elevated demo-video-card">
+        <h2 class="demo-section-title">
+          <i class="fas fa-play-circle"></i>
+          Platform Walkthrough
+        </h2>
+        <div class="video-container">
+          <div class="video-placeholder">
+            <i class="fas fa-video"></i>
+            <p>Demo Video Placeholder</p>
+            <span class="text-muted">Record a screen capture showing:</span>
+            <ul class="video-placeholder__list">
+              <li>Drug search workflow (input → processing → results)</li>
+              <li>Real-time agent activity visualization</li>
+              <li>Interactive results dashboard with charts</li>
+              <li>Evidence exploration and export features</li>
+            </ul>
+            <button class="btn btn--primary" onclick="alert('Replace this with your recorded demo video')">
+              <i class="fas fa-upload"></i>
+              Upload Demo Video
+            </button>
+          </div>
+          <!-- Replace with: <video controls><source src="assets/demo.mp4" type="video/mp4"></video> -->
+        </div>
+      </div>
+
+      <!-- Screenshots Gallery -->
+      <div class="demo-screenshots">
+        <h2 class="demo-section-title">
+          <i class="fas fa-images"></i>
+          Platform Screenshots
+        </h2>
+        
+        <div class="screenshots-grid">
+          
+          <!-- Screenshot 1 -->
+          <div class="screenshot-item" onclick="openLightbox(0)">
+            <div class="screenshot-placeholder">
+              <i class="fas fa-home"></i>
+              <span>Landing Page</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>Professional Landing Page</h3>
+              <p>Premium hero section with clear value proposition and feature highlights</p>
+            </div>
+          </div>
+
+          <!-- Screenshot 2 -->
+          <div class="screenshot-item" onclick="openLightbox(1)">
+            <div class="screenshot-placeholder">
+              <i class="fas fa-edit"></i>
+              <span>Input Form</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>Intuitive Query Input</h3>
+              <p>Clean form with drug search, disease targeting, and depth selection</p>
+            </div>
+          </div>
+
+          <!-- Screenshot 3 -->
+          <div class="screenshot-item" onclick="openLightbox(2)">
+            <div class="screenshot-placeholder">
+              <i class="fas fa-cogs"></i>
+              <span>Processing View</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>Real-Time Agent Activity</h3>
+              <p>Live stepper showing multi-agent progress with activity logs</p>
+            </div>
+          </div>
+
+          <!-- Screenshot 4 -->
+          <div class="screenshot-item" onclick="openLightbox(3)">
+            <div class="screenshot-placeholder">
+              <i class="fas fa-chart-bar"></i>
+              <span>Results Dashboard</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>Comprehensive Results</h3>
+              <p>Evidence-based insights with interactive charts and visualizations</p>
+            </div>
+          </div>
+
+          <!-- Screenshot 5 -->
+          <div class="screenshot-item" onclick="openLightbox(4)">
+            <div class="screenshot-placeholder">
+              <i class="fas fa-file-alt"></i>
+              <span>Evidence Details</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>Literature & Trial Evidence</h3>
+              <p>Detailed source information with links to PubMed and ClinicalTrials.gov</p>
+            </div>
+          </div>
+
+          <!-- Screenshot 6 -->
+          <div class="screenshot-item" onclick="openLightbox(5)">
+            <div class="screenshot-placeholder">
+              <i class="fas fa-cog"></i>
+              <span>Admin Panel</span>
+            </div>
+            <div class="screenshot-caption">
+              <h3>Admin Dashboard</h3>
+              <p>Query management, analytics, and system configuration</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Technical Architecture -->
+      <div class="card technical-card">
+        <h2 class="demo-section-title">
+          <i class="fas fa-sitemap"></i>
+          Technical Architecture
+        </h2>
+        
+        <div class="architecture-diagram">
+          <div class="arch-layer">
+            <div class="arch-layer__title">Frontend Layer</div>
+            <div class="arch-components">
+              <div class="arch-component">
+                <i class="fab fa-html5"></i>
+                <span>HTML5</span>
+              </div>
+              <div class="arch-component">
+                <i class="fab fa-css3-alt"></i>
+                <span>CSS3 + BEM</span>
+              </div>
+              <div class="arch-component">
+                <i class="fab fa-js"></i>
+                <span>Vanilla JS</span>
+              </div>
+              <div class="arch-component">
+                <i class="fas fa-chart-line"></i>
+                <span>Chart.js</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="arch-arrow">
+            <i class="fas fa-arrow-down"></i>
+          </div>
+          
+          <div class="arch-layer">
+            <div class="arch-layer__title">Agent Orchestration (Simulated)</div>
+            <div class="arch-components">
+              <div class="arch-component">
+                <i class="fas fa-book-medical"></i>
+                <span>Literature Agent</span>
+              </div>
+              <div class="arch-component">
+                <i class="fas fa-vial"></i>
+                <span>Trials Agent</span>
+              </div>
+              <div class="arch-component">
+                <i class="fas fa-gavel"></i>
+                <span>Patent Agent</span>
+              </div>
+              <div class="arch-component">
+                <i class="fas fa-chart-pie"></i>
+                <span>Market Agent</span>
+              </div>
+              <div class="arch-component">
+                <i class="fas fa-brain"></i>
+                <span>LLM Summarizer</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="arch-arrow">
+            <i class="fas fa-arrow-down"></i>
+          </div>
+          
+          <div class="arch-layer">
+            <div class="arch-layer__title">Data Sources (To Be Integrated)</div>
+            <div class="arch-components">
+              <div class="arch-component">
+                <i class="fas fa-database"></i>
+                <span>PubMed API</span>
+              </div>
+              <div class="arch-component">
+                <i class="fas fa-flask"></i>
+                <span>ClinicalTrials.gov</span>
+              </div>
+              <div class="arch-component">
+                <i class="fas fa-balance-scale"></i>
+                <span>USPTO</span>
+              </div>
+              <div class="arch-component">
+                <i class="fas fa-globe"></i>
+                <span>Market Data APIs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="tech-stack-info">
+          <h3>Technology Stack</h3>
+          <div class="tech-stack-grid">
+            <div class="tech-item">
+              <strong>Frontend:</strong> HTML5, CSS3 (BEM methodology), Vanilla JavaScript
+            </div>
+            <div class="tech-item">
+              <strong>Visualization:</strong> Chart.js for interactive data charts
+            </div>
+            <div class="tech-item">
+              <strong>Architecture:</strong> Single-page app style with modular components
+            </div>
+            <div class="tech-item">
+              <strong>Design System:</strong> Custom CSS variables, mobile-first responsive
+            </div>
+            <div class="tech-item">
+              <strong>Icons:</strong> Font Awesome 6
+            </div>
+            <div class="tech-item">
+              <strong>Fonts:</strong> Google Fonts (Inter, Space Grotesk)
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Info -->
+      <div class="card team-card">
+        <h2 class="demo-section-title">
+          <i class="fas fa-users"></i>
+          Team & Submission
+        </h2>
+        
+        <div class="team-grid">
+          <div class="team-member">
+            <div class="team-member__avatar">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <h3 class="team-member__name">Mridul Kalra</h3>
+            <p class="team-member__role">Full-Stack Developer & AI Architect</p>
+            <div class="team-member__skills">
+              <span class="chip">AI & Multi-Agent Systems (CrewAI, LLMs)</span>
+              <span class="chip">Full-Stack Development (Python, APIs, Web)</span>
+              <span class="chip">Data Integration & Analysis</span>
+              <span class="chip">Business & Strategy</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="submission-info">
+          <div class="submission-badge">
+            <i class="fas fa-trophy"></i>
+            <div>
+              <strong>EY TechAthon 6.0</strong>
+              <p>Submitted: December 2025</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="lightboxModal">
+    <div class="modal__backdrop" onclick="closeLightbox()"></div>
+    <div class="modal__content" style="max-width: 90vw; max-height: 90vh;">
+      <div class="modal__header">
+        <h3 class="modal__title" id="lightboxTitle">Screenshot</h3>
+        <button class="modal__close" onclick="closeLightbox()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal__body" style="padding: 0;">
+        <div class="lightbox-content" id="lightboxContent">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2025 AI Drug Repurpose Platform | EY TechAthon 6.0</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  
+  <style>
+    .demo-page { padding: var(--space-12) 0; }
+    
+    .demo-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto var(--space-12);
+    }
+    
+    .demo-header__title {
+      font-size: var(--font-size-4xl);
+      margin: var(--space-4) 0;
+    }
+    
+    .demo-header__description {
+      font-size: var(--font-size-lg);
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+    
+    .demo-section-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+      color: var(--color-text-primary);
+    }
+    
+    .demo-video-card {
+      margin-bottom: var(--space-12);
+      padding: var(--space-8);
+    }
+    
+    .video-container {
+      background: var(--color-text-primary);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+    }
+    
+    .video-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: white;
+      text-align: center;
+      padding: var(--space-8);
+    }
+    
+    .video-placeholder i {
+      font-size: 64px;
+      margin-bottom: var(--space-4);
+      opacity: 0.5;
+    }
+    
+    .video-placeholder p {
+      font-size: var(--font-size-2xl);
+      font-weight: 600;
+      margin-bottom: var(--space-4);
+    }
+    
+    .video-placeholder__list {
+      list-style: none;
+      margin: var(--space-6) 0;
+      text-align: left;
+    }
+    
+    .video-placeholder__list li {
+      margin-bottom: var(--space-2);
+      opacity: 0.8;
+    }
+    
+    .video-placeholder__list li::before {
+      content: '✓ ';
+      color: var(--color-success);
+      margin-right: var(--space-2);
+    }
+    
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-12);
+    }
+    
+    .screenshot-item {
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+    
+    .screenshot-item:hover {
+      transform: translateY(-4px);
+    }
+    
+    .screenshot-placeholder {
+      aspect-ratio: 16/10;
+      background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin-bottom: var(--space-3);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .screenshot-placeholder i {
+      font-size: 48px;
+      margin-bottom: var(--space-3);
+    }
+    
+    .screenshot-placeholder span {
+      font-weight: 600;
+      font-size: var(--font-size-lg);
+    }
+    
+    .screenshot-caption h3 {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-2);
+      color: var(--color-text-primary);
+    }
+    
+    .screenshot-caption p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+    
+    .technical-card {
+      padding: var(--space-8);
+      margin-bottom: var(--space-12);
+    }
+    
+    .architecture-diagram {
+      margin-bottom: var(--space-8);
+    }
+    
+    .arch-layer {
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      margin-bottom: var(--space-4);
+    }
+    
+    .arch-layer__title {
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: var(--space-4);
+      color: var(--color-text-primary);
+    }
+    
+    .arch-components {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    
+    .arch-component {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-md);
+      min-width: 100px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .arch-component i {
+      font-size: var(--font-size-2xl);
+      color: var(--color-primary);
+    }
+    
+    .arch-component span {
+      font-size: var(--font-size-xs);
+      text-align: center;
+      font-weight: 500;
+    }
+    
+    .arch-arrow {
+      text-align: center;
+      color: var(--color-primary);
+      font-size: var(--font-size-2xl);
+      margin: var(--space-4) 0;
+    }
+    
+    .tech-stack-info h3 {
+      margin-bottom: var(--space-4);
+    }
+    
+    .tech-stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-4);
+    }
+    
+    .tech-item {
+      padding: var(--space-4);
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+    }
+    
+    .team-card {
+      padding: var(--space-8);
+    }
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-8);
+      margin-bottom: var(--space-8);
+    }
+    
+    .team-member {
+      text-align: center;
+    }
+    
+    .team-member__avatar {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto var(--space-4);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      color: white;
+    }
+    
+    .team-member__name {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--space-2);
+    }
+    
+    .team-member__role {
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-4);
+    }
+    
+    .team-member__skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      justify-content: center;
+    }
+    
+    .submission-info {
+      background: var(--color-bg-secondary);
+      padding: var(--space-6);
+      border-radius: var(--radius-lg);
+    }
+    
+    .submission-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    
+    .submission-badge i {
+      font-size: var(--font-size-4xl);
+      color: #F59E0B;
+    }
+    
+    .submission-badge strong {
+      display: block;
+      font-size: var(--font-size-xl);
+      color: var(--color-text-primary);
+    }
+    
+    .submission-badge p {
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+    
+    @media (max-width: 768px) {
+      .screenshots-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .arch-components {
+        flex-direction: column;
+      }
+    }
+  </style>
+
+  <script>
+    function openLightbox(index) {
+      const screenshots = [
+        { title: 'Landing Page', desc: 'Professional hero section with feature highlights' },
+        { title: 'Input Form', desc: 'Intuitive drug query interface' },
+        { title: 'Processing View', desc: 'Real-time multi-agent activity' },
+        { title: 'Results Dashboard', desc: 'Comprehensive analysis results' },
+        { title: 'Evidence Details', desc: 'Literature and trial information' },
+        { title: 'Admin Panel', desc: 'Query management interface' }
+      ];
+      
+      const modal = document.getElementById('lightboxModal');
+      const title = document.getElementById('lightboxTitle');
+      const content = document.getElementById('lightboxContent');
+      
+      title.textContent = screenshots[index].title;
+      content.innerHTML = `
+        <div class="screenshot-placeholder" style="height: 70vh; margin: 0;">
+          <i class="${['fa-home', 'fa-edit', 'fa-cogs', 'fa-chart-bar', 'fa-file-alt', 'fa-cog'][index]} fas"></i>
+          <span>${screenshots[index].title}</span>
+          <p style="margin-top: var(--space-4); opacity: 0.7;">${screenshots[index].desc}</p>
+          <p style="font-size: var(--font-size-sm); opacity: 0.6;">Take a screenshot of the actual page and replace this placeholder</p>
+        </div>
+      `;
+      
+      modal.classList.add('modal--open');
+    }
+    
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('modal--open');
+    }
+  </script>
+</body>
+</html>

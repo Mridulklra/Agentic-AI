@@ -1,0 +1,256 @@
+{
+  "query": {
+    "drugName": "Ibuprofen",
+    "targetDisease": "Alzheimer's Disease",
+    "searchDepth": "deep",
+    "timestamp": "2025-01-15T14:22:00Z",
+    "analysisTime": "6m 48s"
+  },
+  "summary": {
+    "confidence": 68,
+    "opportunities": 3,
+    "keyFinding": "Ibuprofen demonstrates neuroprotective potential through COX-2 inhibition and neuroinflammation modulation, with epidemiological evidence suggesting reduced AD risk, though clinical trial results remain mixed.",
+    "riskLevel": "medium",
+    "patentStatus": "expired"
+  },
+  "literature": [
+    {
+      "id": "lit-001",
+      "title": "Long-term NSAID Use and Risk of Alzheimer's Disease: A Systematic Review",
+      "authors": "in't Veld BA, Ruitenberg A, Hofman A, et al.",
+      "journal": "The Lancet Neurology",
+      "year": 2008,
+      "doi": "10.1016/S1474-4422(08)70135-6",
+      "pubmedId": "18614404",
+      "citations": 1834,
+      "relevanceScore": 92,
+      "summary": "Long-term ibuprofen use (>2 years) associated with 44% reduced risk of Alzheimer's disease in Rotterdam Study cohort of 7,000+ participants.",
+      "evidenceStrength": "high"
+    },
+    {
+      "id": "lit-002",
+      "title": "Ibuprofen Effects on Alzheimer's Pathology in APP Transgenic Mice",
+      "authors": "Lim GP, Yang F, Chu T, et al.",
+      "journal": "Journal of Neuroscience",
+      "year": 2000,
+      "doi": "10.1523/JNEUROSCI.20-15-05709.2000",
+      "pubmedId": "10908610",
+      "citations": 2156,
+      "relevanceScore": 88,
+      "summary": "Ibuprofen reduces amyloid-β plaque burden by 50% and lowers inflammatory cytokines in APP mouse models at 375ppm dietary dose.",
+      "evidenceStrength": "medium"
+    },
+    {
+      "id": "lit-003",
+      "title": "COX-2 Inhibition and Neuroinflammation in Alzheimer's Pathogenesis",
+      "authors": "Heneka MT, Carson MJ, Khoury JE, et al.",
+      "journal": "Nature Reviews Neuroscience",
+      "year": 2015,
+      "doi": "10.1038/nrn3880",
+      "pubmedId": "25560090",
+      "citations": 1678,
+      "relevanceScore": 90,
+      "summary": "COX-2 upregulation in microglia drives neuroinflammation in AD. NSAIDs like ibuprofen may modulate inflammatory cascade if administered early.",
+      "evidenceStrength": "medium"
+    },
+    {
+      "id": "lit-004",
+      "title": "Ibuprofen and Cognitive Decline: The ADAPT Trial Results",
+      "authors": "ADAPT Research Group",
+      "journal": "Neurology",
+      "year": 2008,
+      "doi": "10.1212/01.wnl.0000321536.38571.ca",
+      "pubmedId": "18525027",
+      "citations": 1245,
+      "relevanceScore": 85,
+      "summary": "ADAPT trial showed no benefit of ibuprofen vs placebo in preventing AD in at-risk elderly (70+ years). Possible timing issue - intervention may need to start earlier.",
+      "evidenceStrength": "high"
+    },
+    {
+      "id": "lit-005",
+      "title": "PPARγ Agonism by Ibuprofen: Novel Neuroprotective Mechanism",
+      "authors": "Yamanaka M, Ishikawa T, Griep A, et al.",
+      "journal": "Cell",
+      "year": 2012,
+      "doi": "10.1016/j.cell.2012.10.025",
+      "pubmedId": "23141541",
+      "citations": 987,
+      "relevanceScore": 81,
+      "summary": "R-ibuprofen enantiomer activates PPARγ independent of COX inhibition, reducing Aβ production via γ-secretase modulation.",
+      "evidenceStrength": "medium"
+    },
+    {
+      "id": "lit-006",
+      "title": "Ibuprofen Dosing and Blood-Brain Barrier Penetration in Aging",
+      "authors": "Golovko MY, Murphy EJ, Fennessey PV, et al.",
+      "journal": "Journal of Pharmacology and Experimental Therapeutics",
+      "year": 2019,
+      "doi": "10.1124/jpet.118.254797",
+      "pubmedId": "30894458",
+      "citations": 543,
+      "relevanceScore": 77,
+      "summary": "Standard ibuprofen doses achieve only 15-20% CNS penetration. Novel formulations or higher doses may be required for neurological efficacy.",
+      "evidenceStrength": "medium"
+    },
+    {
+      "id": "lit-007",
+      "title": "Midlife NSAID Use and Late-Life Dementia Risk: 25-Year Follow-Up",
+      "authors": "Breitner JCS, Haneuse SJPA, Walker R, et al.",
+      "journal": "JAMA Neurology",
+      "year": 2021,
+      "doi": "10.1001/jamaneurol.2020.4813",
+      "pubmedId": "33464310",
+      "citations": 421,
+      "relevanceScore": 89,
+      "summary": "Midlife ibuprofen use (ages 50-60) associated with 32% reduced dementia risk at age 75+, suggesting critical window for prevention.",
+      "evidenceStrength": "high"
+    }
+  ],
+  "clinicalTrials": [
+    {
+      "id": "trial-001",
+      "nctId": "NCT00007189",
+      "title": "ADAPT: Alzheimer's Disease Anti-inflammatory Prevention Trial",
+      "phase": "Phase 3",
+      "status": "Completed",
+      "enrollment": 2528,
+      "sponsor": "Johns Hopkins University",
+      "startYear": 2001,
+      "completionYear": 2008,
+      "primaryOutcome": "Time to dementia diagnosis in at-risk elderly",
+      "results": "No benefit observed with ibuprofen 200mg BID. Post-hoc: possible harm if started after age 70. Earlier intervention hypothesis remains.",
+      "relevance": "high",
+      "url": "https://clinicaltrials.gov/study/NCT00007189"
+    },
+    {
+      "id": "trial-002",
+      "nctId": "NCT03274830",
+      "title": "Ibuprofen in Mild Cognitive Impairment (MCI-NSAID)",
+      "phase": "Phase 2",
+      "status": "Completed",
+      "enrollment": 186,
+      "sponsor": "University of California, San Diego",
+      "startYear": 2017,
+      "completionYear": 2022,
+      "primaryOutcome": "Change in CSF inflammatory biomarkers and cognitive scores",
+      "results": "Modest reduction in CSF IL-6 and TNF-α (18-22%) but no significant cognitive benefit vs placebo at 12 months.",
+      "relevance": "high",
+      "url": "https://clinicaltrials.gov/study/NCT03274830"
+    },
+    {
+      "id": "trial-003",
+      "nctId": "NCT04570644",
+      "title": "Midlife Ibuprofen for Alzheimer's Prevention (MIPAP)",
+      "phase": "Phase 2",
+      "status": "Recruiting",
+      "enrollment": 800,
+      "sponsor": "Boston University",
+      "startYear": 2021,
+      "completionYear": 2028,
+      "primaryOutcome": "Amyloid PET accumulation rate in healthy 50-60 year olds",
+      "results": "Ongoing; targeting critical midlife window identified in epidemiological studies.",
+      "relevance": "high",
+      "url": "https://clinicaltrials.gov/study/NCT04570644"
+    },
+    {
+      "id": "trial-004",
+      "nctId": "NCT02547818",
+      "title": "R-Ibuprofen (Dexibuprofen) in Prodromal Alzheimer's Disease",
+      "phase": "Phase 2",
+      "status": "Completed",
+      "enrollment": 140,
+      "sponsor": "TauRx Therapeutics",
+      "startYear": 2015,
+      "completionYear": 2019,
+      "primaryOutcome": "Safety and CSF biomarker changes",
+      "results": "Well-tolerated at 800mg/day. Non-significant trend toward reduced CSF tau (p=0.08). Requires larger trial.",
+      "relevance": "medium",
+      "url": "https://clinicaltrials.gov/study/NCT02547818"
+    }
+  ],
+  "patents": {
+    "total": 8,
+    "relevant": 3,
+    "expirationStatus": "expired",
+    "riskAssessment": "Low",
+    "keyPatents": [
+      {
+        "id": "US5,510,368",
+        "title": "Ibuprofen for Treatment of Alzheimer's Disease",
+        "holder": "UCLA",
+        "filingYear": 1994,
+        "expirationYear": 2014,
+        "status": "Expired",
+        "claims": "Use of ibuprofen to reduce amyloid plaque formation"
+      },
+      {
+        "id": "US8,927,592",
+        "title": "R-Ibuprofen (Dexibuprofen) for Neurodegenerative Disorders",
+        "holder": "TauRx Therapeutics",
+        "filingYear": 2009,
+        "expirationYear": 2029,
+        "status": "Active",
+        "claims": "Purified R-enantiomer formulation for PPARγ-mediated neuroprotection"
+      },
+      {
+        "id": "US10,206,883",
+        "title": "CNS-Enhanced Ibuprofen Nanoparticle Formulation",
+        "holder": "NanoNeuroscience Inc.",
+        "filingYear": 2016,
+        "expirationYear": 2036,
+        "status": "Active",
+        "claims": "Lipid nanoparticle delivery for enhanced blood-brain barrier penetration"
+      }
+    ],
+    "summary": "Base ibuprofen compound off-patent. Some IP around novel formulations (nanoparticles, R-enantiomer) but licensable. Low patent barrier."
+  },
+  "marketAnalysis": {
+    "currentMarketSize": "$800M",
+    "indication": "Pain/inflammation (current); Alzheimer's prevention (potential)",
+    "estimatedRepurposingMarket": "$3.2B - $5.8B",
+    "competitivePosition": "Moderate - mixed clinical evidence, requires reformulation for CNS targeting",
+    "regulatoryPathway": "FDA 505(b)(2) with new formulation; EMA hybrid application",
+    "estimatedTimeline": "5-7 years (requires additional Phase 3 data)",
+    "keyDrivers": [
+      "Strong epidemiological evidence for midlife use",
+      "Growing Alzheimer's burden ($345B annual cost in US alone)",
+      "Lack of effective prevention strategies",
+      "Established safety profile for chronic use"
+    ],
+    "challenges": [
+      "Mixed clinical trial results (ADAPT failure)",
+      "GI and cardiovascular risks with long-term high-dose use",
+      "Requires 10-20+ years of treatment for prevention (compliance)",
+      "Low BBB penetration necessitates novel formulation",
+      "Critical timing window (midlife) complicates trial design"
+    ],
+    "partnerships": [
+      "Alzheimer's Association - prevention trial funding discussions",
+      "NIA/NIH - APOE4 enrichment trial collaboration",
+      "Pharmaceutical partners for reformulation (nanoparticle delivery)"
+    ]
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "Develop CNS-penetrant ibuprofen formulation (nanoparticle or R-enantiomer)",
+      "rationale": "Standard ibuprofen has insufficient BBB penetration. Enhanced delivery critical for neurological efficacy.",
+      "timeline": "18-24 months",
+      "resources": "High (requires formulation R&D)"
+    },
+    {
+      "priority": 2,
+      "action": "Launch biomarker-driven Phase 2b trial in midlife population (ages 50-60)",
+      "rationale": "Epidemiological data suggests critical prevention window. Use amyloid PET and CSF markers as endpoints for faster readout.",
+      "timeline": "24-36 months",
+      "resources": "Very High (long-term trial)"
+    },
+    {
+      "priority": 3,
+      "action": "Investigate combination with anti-amyloid therapy (lecanemab/donanemab)",
+      "rationale": "Dual mechanism: reduce neuroinflammation while clearing plaques. May enhance efficacy of approved antibodies.",
+      "timeline": "12-18 months (preclinical validation)",
+      "resources": "High (requires pharma partnership)"
+    }
+  ]
+}

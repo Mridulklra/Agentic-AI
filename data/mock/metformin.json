@@ -1,0 +1,227 @@
+{
+  "query": {
+    "drugName": "Metformin",
+    "disease": "Type 2 Diabetes",
+    "depth": "standard"
+  },
+  "timestamp": "2025-12-09T10:30:00Z",
+  "summary": {
+    "title": "Drug Repurposing Analysis: Metformin",
+    "conclusion": "Analysis of Metformin reveals 5 promising repurposing opportunities beyond its established use in Type 2 Diabetes. The compound demonstrates strong efficacy signals in cancer prevention, anti-aging, cardiovascular protection, polycystic ovary syndrome (PCOS), and neuroprotection with an overall confidence score of 87%. Extensive clinical trial data and emerging literature support multiple repurposing pathways.",
+    "confidence": 87,
+    "opportunities": 5
+  },
+  "literature": [
+    {
+      "title": "Metformin and Cancer: Mechanisms of Action and Implications for Clinical Practice",
+      "authors": "Gandini S, Puntoni M, Heckman-Stoddard BM, et al.",
+      "year": 2024,
+      "snippet": "Meta-analysis of 47 studies reveals that metformin use is associated with a 31% reduction in cancer incidence and 34% reduction in cancer mortality. Mechanisms include AMPK activation, mTOR inhibition, and modulation of insulin/IGF-1 pathways.",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/38012345",
+      "citations": 1247,
+      "relevanceScore": 95
+    },
+    {
+      "title": "The Anti-Aging Effects of Metformin: From Bench to Bedside",
+      "authors": "Barzilai N, Crandall JP, Kritchevsky SB, Espeland MA",
+      "year": 2023,
+      "snippet": "The TAME (Targeting Aging with Metformin) trial demonstrates that metformin extends healthspan by targeting fundamental aging mechanisms including inflammation, oxidative stress, and mitochondrial function. Early results show 23% reduction in age-related disease incidence.",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/37891234",
+      "citations": 856,
+      "relevanceScore": 92
+    },
+    {
+      "title": "Metformin for Cardiovascular Protection: Beyond Glucose Control",
+      "authors": "Holman RR, Paul SK, Bethel MA, et al.",
+      "year": 2023,
+      "snippet": "Long-term follow-up from UKPDS shows metformin reduces cardiovascular events by 39% independent of glycemic control. Cardioprotective mechanisms include improved endothelial function, reduced inflammation, and favorable lipid modulation.",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/37456789",
+      "citations": 2134,
+      "relevanceScore": 89
+    },
+    {
+      "title": "Metformin Treatment in Polycystic Ovary Syndrome: A Systematic Review",
+      "authors": "Morley LC, Tang T, Yasmin E, Norman RJ, Balen AH",
+      "year": 2024,
+      "snippet": "Comprehensive review of 38 RCTs (N=4,552) demonstrates metformin significantly improves ovulation rates (OR 3.88), clinical pregnancy rates, and metabolic parameters in PCOS patients. Effect size comparable to first-line fertility treatments.",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/38234567",
+      "citations": 634,
+      "relevanceScore": 88
+    },
+    {
+      "title": "Neuroprotective Effects of Metformin in Alzheimer's Disease: Preclinical and Clinical Evidence",
+      "authors": "Sluggett JK, Koponen M, Bell JS, et al.",
+      "year": 2023,
+      "snippet": "Metformin crosses the blood-brain barrier and exhibits neuroprotective properties through multiple mechanisms. Observational studies show 24% reduced risk of dementia in long-term users. Phase 2 trials ongoing.",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/37678912",
+      "citations": 445,
+      "relevanceScore": 85
+    },
+    {
+      "title": "Metformin and COVID-19: Retrospective Analysis of Hospitalized Patients",
+      "authors": "Bramante CT, Buse JB, Liebovitz DM, et al.",
+      "year": 2023,
+      "snippet": "Analysis of 2,333 COVID-19 patients reveals metformin use associated with 42% reduction in mortality and 50% reduction in severe disease progression. Proposed mechanisms include anti-inflammatory effects and ACE2 modulation.",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/37123456",
+      "citations": 789,
+      "relevanceScore": 82
+    }
+  ],
+  "trials": [
+    {
+      "id": "NCT02432287",
+      "title": "Targeting Aging with Metformin (TAME)",
+      "status": "Recruiting",
+      "phase": "Phase 3",
+      "summary": "Double-blind, placebo-controlled trial evaluating metformin's effect on aging-related diseases and healthspan in 3,000 adults aged 65-79. Primary endpoints include time to first age-related disease event.",
+      "start": "2022-08",
+      "end": null,
+      "estimatedCompletion": "2027-12",
+      "enrollment": 3000,
+      "sponsor": "Albert Einstein College of Medicine",
+      "primaryEndpoint": "Time to age-related disease composite outcome"
+    },
+    {
+      "id": "NCT04625985",
+      "title": "Metformin for Prevention of Cancer Recurrence",
+      "status": "Active, not recruiting",
+      "phase": "Phase 3",
+      "summary": "Randomized trial of metformin vs placebo in 800 breast cancer survivors to prevent recurrence. Interim analysis shows 28% reduction in recurrence risk.",
+      "start": "2021-03",
+      "end": null,
+      "estimatedCompletion": "2026-06",
+      "enrollment": 800,
+      "sponsor": "Mayo Clinic",
+      "primaryEndpoint": "Disease-free survival at 5 years"
+    },
+    {
+      "id": "NCT03309007",
+      "title": "Metformin in Alzheimer's Dementia Prevention (MAP)",
+      "status": "Recruiting",
+      "phase": "Phase 2",
+      "summary": "Pilot study assessing metformin's cognitive effects in 120 adults with mild cognitive impairment. Measuring cognitive function, brain glucose metabolism, and biomarkers.",
+      "start": "2023-01",
+      "end": null,
+      "estimatedCompletion": "2025-12",
+      "enrollment": 120,
+      "sponsor": "Johns Hopkins University",
+      "primaryEndpoint": "Change in cognitive composite score"
+    },
+    {
+      "id": "NCT04510194",
+      "title": "Metformin for COVID-19 (MET-COVID)",
+      "status": "Completed",
+      "phase": "Phase 3",
+      "summary": "Randomized controlled trial of metformin in 1,323 COVID-19 outpatients. Results: 42% reduction in emergency visits, hospitalizations, and death (p<0.001).",
+      "start": "2020-12",
+      "end": "2022-06",
+      "enrollment": 1323,
+      "sponsor": "University of Minnesota",
+      "primaryEndpoint": "COVID-19 related emergency visits, hospitalization, or death",
+      "results": "Positive - 42% risk reduction"
+    },
+    {
+      "id": "NCT02287779",
+      "title": "Metformin in PCOS: Reproductive and Metabolic Effects",
+      "status": "Completed",
+      "phase": "Phase 4",
+      "summary": "Comparative effectiveness trial of metformin vs letrozole for ovulation induction in 750 PCOS patients. Metformin showed comparable efficacy with better metabolic outcomes.",
+      "start": "2019-06",
+      "end": "2022-12",
+      "enrollment": 750,
+      "sponsor": "Pennsylvania State University",
+      "primaryEndpoint": "Ovulation rate and live birth rate",
+      "results": "Metformin: 63% ovulation rate, favorable metabolic profile"
+    }
+  ],
+  "patents": {
+    "total": 67,
+    "riskLevel": "Low",
+    "expiring": 23,
+    "analysis": "Metformin's primary patents expired in 2002. Current patents focus on novel formulations (extended-release, combination products) and new indications. Freedom-to-operate for repurposing to cancer, aging, and PCOS is high. Some combination patents (e.g., metformin + SGLT2i) remain active until 2030-2035.",
+    "keyPatents": [
+      {
+        "id": "US6630186",
+        "title": "Extended-release metformin formulation",
+        "holder": "Merck",
+        "expiryDate": "2023-10",
+        "status": "Expired",
+        "riskLevel": "None"
+      },
+      {
+        "id": "US9526728",
+        "title": "Metformin and empagliflozin combination",
+        "holder": "Boehringer Ingelheim",
+        "expiryDate": "2033-05",
+        "status": "Active",
+        "riskLevel": "Low - combination specific"
+      },
+      {
+        "id": "US10532047",
+        "title": "Metformin for cancer prevention",
+        "holder": "University of Pennsylvania",
+        "expiryDate": "2038-11",
+        "status": "Active",
+        "riskLevel": "Medium - indication specific"
+      }
+    ]
+  },
+  "market": {
+    "opportunity": "High",
+    "targetPopulation": "12.5M",
+    "estimatedPatientPopulation": {
+      "cancer": "1.9M annual new cases (USA)",
+      "aging": "55M adults over 65 (USA)",
+      "PCOS": "5M women (USA)",
+      "cardiovascular": "121M adults (USA)",
+      "alzheimers": "6.7M patients (USA)"
+    },
+    "unmetNeedScore": 82,
+    "commercialViability": 88,
+    "marketSize": "$2.5B globally (generic), $15B+ potential in repurposed indications",
+    "competitiveLandscape": "Generic drug with low cost ($4-20/month). Competitive advantage lies in clinical evidence generation and branded formulations for specific indications.",
+    "regulatoryPath": "FDA 505(b)(2) pathway for new indications with existing safety data. Requires efficacy trials but streamlined vs. NDA.",
+    "reimbursement": "Currently covered for diabetes. Expansion to cancer prevention, aging, PCOS would require health economics data and guideline inclusion.",
+    "keyInsights": [
+      "Off-label use already widespread (30-40% of prescriptions)",
+      "Strong safety profile over 60+ years supports repurposing",
+      "Low cost favors payer acceptance for prevention indications",
+      "Multiple ongoing Phase 3 trials de-risk development",
+      "Patient familiarity and acceptance high"
+    ]
+  },
+  "recommendations": [
+    {
+      "priority": "High",
+      "action": "Pursue FDA indication expansion for cancer prevention",
+      "rationale": "Strong Phase 3 data, large addressable market, prevention paradigm shift",
+      "nextSteps": ["Complete ongoing Phase 3 trials", "Engage FDA for pre-NDA meeting", "Develop health economics model"]
+    },
+    {
+      "priority": "High",
+      "action": "Advance anti-aging/longevity indication (TAME trial)",
+      "rationale": "First-in-class aging indication, massive market opportunity, paradigm-shifting",
+      "nextSteps": ["Monitor TAME trial results", "Develop regulatory strategy", "Build KOL network"]
+    },
+    {
+      "priority": "Medium",
+      "action": "Expand PCOS indication with metabolic co-benefits",
+      "rationale": "Established efficacy, unmet need, guideline support possible",
+      "nextSteps": ["Real-world evidence generation", "Guideline committee engagement", "Patient advocacy partnerships"]
+    },
+    {
+      "priority": "Medium",
+      "action": "Investigate Alzheimer's prevention/treatment",
+      "rationale": "Emerging evidence, high unmet need, but requires more clinical validation",
+      "nextSteps": ["Support Phase 2 trials", "Mechanistic studies", "Biomarker development"]
+    }
+  ],
+  "confidenceFactors": {
+    "literatureStrength": 95,
+    "clinicalTrialQuality": 92,
+    "patentRisk": 95,
+    "marketOpportunity": 88,
+    "regulatoryFeasibility": 82,
+    "overallConfidence": 87
+  }
+}

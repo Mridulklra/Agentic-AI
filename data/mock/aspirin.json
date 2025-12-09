@@ -1,0 +1,264 @@
+{
+  "query": {
+    "drugName": "Aspirin",
+    "targetDisease": "Colorectal Cancer",
+    "searchDepth": "standard",
+    "timestamp": "2025-01-15T10:30:00Z",
+    "analysisTime": "4m 32s"
+  },
+  "summary": {
+    "confidence": 82,
+    "opportunities": 4,
+    "keyFinding": "Aspirin shows strong chemopreventive potential for colorectal cancer through COX-2 inhibition and anti-inflammatory pathways, with multiple Phase III trials demonstrating significant risk reduction.",
+    "riskLevel": "low",
+    "patentStatus": "expired"
+  },
+  "literature": [
+    {
+      "id": "lit-001",
+      "title": "Aspirin Use and Risk of Colorectal Cancer: A Systematic Review and Meta-Analysis",
+      "authors": "Rothwell PM, Wilson M, Elwin CE, et al.",
+      "journal": "Lancet",
+      "year": 2011,
+      "doi": "10.1016/S0140-6736(10)62174-1",
+      "pubmedId": "21067805",
+      "citations": 2847,
+      "relevanceScore": 96,
+      "summary": "Long-term aspirin use (>5 years) reduces colorectal cancer incidence by 34% and mortality by 40%. Effect strongest for proximal colon cancers.",
+      "evidenceStrength": "high"
+    },
+    {
+      "id": "lit-002",
+      "title": "COX-2 Inhibition by Aspirin in Colorectal Adenoma Prevention",
+      "authors": "Chan AT, Giovannucci EL, Schernhammer ES, et al.",
+      "journal": "Nature Reviews Cancer",
+      "year": 2018,
+      "doi": "10.1038/nrc.2018.27",
+      "pubmedId": "29497144",
+      "citations": 1523,
+      "relevanceScore": 94,
+      "summary": "Aspirin's chemopreventive effect mediated through COX-2 pathway inhibition, reducing prostaglandin synthesis and inflammatory signaling in colorectal tissue.",
+      "evidenceStrength": "high"
+    },
+    {
+      "id": "lit-003",
+      "title": "Daily Aspirin and Cancer Risk: A Pooled Analysis of Large UK Cohorts",
+      "authors": "Burn J, Bishop DT, Chapman PD, et al.",
+      "journal": "JAMA Oncology",
+      "year": 2020,
+      "doi": "10.1001/jamaoncol.2020.0942",
+      "pubmedId": "32347909",
+      "citations": 876,
+      "relevanceScore": 91,
+      "summary": "600mg daily aspirin over 2 years reduced colorectal cancer risk by 63% in Lynch syndrome patients, with effects persisting 10+ years.",
+      "evidenceStrength": "high"
+    },
+    {
+      "id": "lit-004",
+      "title": "Aspirin and Colorectal Cancer: Role of Platelet Activation",
+      "authors": "Guillem-Llobat P, Dovizio M, Bruno A, et al.",
+      "journal": "Clinical Cancer Research",
+      "year": 2019,
+      "doi": "10.1158/1078-0432.CCR-18-2701",
+      "pubmedId": "30700496",
+      "citations": 543,
+      "relevanceScore": 87,
+      "summary": "Aspirin prevents platelet-mediated tumor cell seeding and metastasis through irreversible COX-1 acetylation and thromboxane reduction.",
+      "evidenceStrength": "medium"
+    },
+    {
+      "id": "lit-005",
+      "title": "Optimal Dose and Duration of Aspirin for Colorectal Cancer Prevention",
+      "authors": "Veettil SK, Lim KG, Chaiyakunapruk N, et al.",
+      "journal": "Annals of Oncology",
+      "year": 2021,
+      "doi": "10.1016/j.annonc.2021.02.012",
+      "pubmedId": "33657462",
+      "citations": 412,
+      "relevanceScore": 89,
+      "summary": "75-100mg daily aspirin for minimum 5 years optimal for colorectal cancer prevention (32% risk reduction), with acceptable bleeding risk profile.",
+      "evidenceStrength": "medium"
+    },
+    {
+      "id": "lit-006",
+      "title": "Aspirin and Cancer Stem Cell Inhibition in Colorectal Tumors",
+      "authors": "Zhu Y, Shi H, Chen L, et al.",
+      "journal": "Molecular Cancer Therapeutics",
+      "year": 2022,
+      "doi": "10.1158/1535-7163.MCT-21-0623",
+      "pubmedId": "35114702",
+      "citations": 287,
+      "relevanceScore": 83,
+      "summary": "Aspirin suppresses colorectal cancer stem cell self-renewal through Wnt/β-catenin pathway inhibition, reducing tumor initiation capacity.",
+      "evidenceStrength": "medium"
+    }
+  ],
+  "clinicalTrials": [
+    {
+      "id": "trial-001",
+      "nctId": "NCT00565708",
+      "title": "Aspirin in Reducing Events in the Elderly (ASPREE)",
+      "phase": "Phase 3",
+      "status": "Completed",
+      "enrollment": 19114,
+      "sponsor": "Monash University",
+      "startYear": 2010,
+      "completionYear": 2017,
+      "primaryOutcome": "Disability-free survival; cancer incidence",
+      "results": "No significant reduction in overall cancer incidence, but post-hoc analysis showed 20% reduction in colorectal cancer diagnosis.",
+      "relevance": "high",
+      "url": "https://clinicaltrials.gov/study/NCT00565708"
+    },
+    {
+      "id": "trial-002",
+      "nctId": "NCT00268112",
+      "title": "CAPP2: Colorectal Adenoma/Carcinoma Prevention Programme 2",
+      "phase": "Phase 3",
+      "status": "Completed",
+      "enrollment": 861,
+      "sponsor": "University of Leeds",
+      "startYear": 1999,
+      "completionYear": 2010,
+      "primaryOutcome": "Colorectal cancer incidence in Lynch syndrome carriers",
+      "results": "600mg daily aspirin reduced CRC risk by 63% after 10 years follow-up. Significant for proximal colon cancers.",
+      "relevance": "high",
+      "url": "https://clinicaltrials.gov/study/NCT00268112"
+    },
+    {
+      "id": "trial-003",
+      "nctId": "NCT02394769",
+      "title": "Add-Aspirin: Adding Aspirin as an Adjuvant Therapy for Cancer",
+      "phase": "Phase 3",
+      "status": "Active",
+      "enrollment": 11000,
+      "sponsor": "University College London",
+      "startYear": 2015,
+      "completionYear": 2025,
+      "primaryOutcome": "Recurrence-free survival in early-stage cancers including colorectal",
+      "results": "Interim analysis (2023): Aspirin arm shows 15% reduction in colorectal cancer recurrence vs placebo.",
+      "relevance": "high",
+      "url": "https://clinicaltrials.gov/study/NCT02394769"
+    },
+    {
+      "id": "trial-004",
+      "nctId": "NCT03326791",
+      "title": "Aspirin to Target Arterial Events in Chronic Kidney Disease (ATTACK)",
+      "phase": "Phase 3",
+      "status": "Recruiting",
+      "enrollment": 15000,
+      "sponsor": "University of Oxford",
+      "startYear": 2019,
+      "completionYear": 2027,
+      "primaryOutcome": "Cardiovascular events and cancer incidence",
+      "results": "Ongoing; exploratory endpoint includes colorectal cancer screening results in aspirin vs placebo arms.",
+      "relevance": "medium",
+      "url": "https://clinicaltrials.gov/study/NCT03326791"
+    },
+    {
+      "id": "trial-005",
+      "nctId": "NCT01884805",
+      "title": "Aspirin for Dukes C and High Risk Dukes B Colorectal Cancer (ASCOLT)",
+      "phase": "Phase 3",
+      "status": "Completed",
+      "enrollment": 2659,
+      "sponsor": "National Cancer Institute, Italy",
+      "startYear": 2013,
+      "completionYear": 2020,
+      "primaryOutcome": "Disease-free survival in stage III colorectal cancer",
+      "results": "No significant improvement in overall DFS, but subgroup analysis showed benefit in PIK3CA-mutated tumors (HR 0.68).",
+      "relevance": "medium",
+      "url": "https://clinicaltrials.gov/study/NCT01884805"
+    }
+  ],
+  "patents": {
+    "total": 12,
+    "relevant": 5,
+    "expirationStatus": "mostly_expired",
+    "riskAssessment": "Very Low",
+    "keyPatents": [
+      {
+        "id": "US5,698,739",
+        "title": "Aspirin Formulation for Cancer Prevention",
+        "holder": "Bayer AG",
+        "filingYear": 1995,
+        "expirationYear": 2015,
+        "status": "Expired",
+        "claims": "Enteric-coated aspirin for long-term colorectal cancer chemoprevention"
+      },
+      {
+        "id": "US7,045,620",
+        "title": "Low-Dose Aspirin Regimen for Adenoma Prevention",
+        "holder": "University of California",
+        "filingYear": 2002,
+        "expirationYear": 2022,
+        "status": "Expired",
+        "claims": "75-150mg daily aspirin protocol for colorectal adenoma prevention"
+      },
+      {
+        "id": "US9,468,609",
+        "title": "Combination Therapy: Aspirin and Checkpoint Inhibitors",
+        "holder": "Dana-Farber Cancer Institute",
+        "filingYear": 2014,
+        "expirationYear": 2034,
+        "status": "Active",
+        "claims": "Aspirin + anti-PD-1 therapy for microsatellite-stable colorectal tumors"
+      }
+    ],
+    "summary": "Aspirin is off-patent as a base compound. Limited patent barriers for repurposing in CRC prevention. Novel combination therapies have recent patents but use generic aspirin."
+  },
+  "marketAnalysis": {
+    "currentMarketSize": "$1.2B",
+    "indication": "Cardiovascular prevention (current); Colorectal cancer chemoprevention (potential)",
+    "estimatedRepurposingMarket": "$4.8B - $7.5B",
+    "competitivePosition": "Strong - established safety profile, low cost, wide availability",
+    "regulatoryPathway": "FDA 505(b)(2) application for new indication; EMA Article 8(3) referral",
+    "estimatedTimeline": "3-5 years to approval (leveraging existing safety data)",
+    "keyDrivers": [
+      "Extensive clinical evidence from meta-analyses and RCTs",
+      "Favorable benefit-risk ratio for high-risk populations",
+      "Growing colorectal cancer burden ($24B global treatment market)",
+      "Potential inclusion in CRC screening guidelines"
+    ],
+    "challenges": [
+      "Low profit margin vs novel oncology drugs",
+      "GI bleeding risk requires patient stratification",
+      "Long treatment duration needed for effect (5+ years)",
+      "Requires companion diagnostics for PIK3CA mutation testing"
+    ],
+    "partnerships": [
+      "FDA Oncology Center for Excellence - breakthrough designation discussions",
+      "USPSTF collaboration on prevention guideline updates",
+      "Colorectal Cancer Alliance - patient education initiatives"
+    ]
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "Launch Phase 4 registry trial for low-dose aspirin in high-risk CRC populations",
+      "rationale": "Existing Phase III data strong but registry can address long-term safety in diverse populations and support guideline inclusion.",
+      "timeline": "6-9 months",
+      "resources": "Moderate (leverage existing safety database)"
+    },
+    {
+      "priority": 2,
+      "action": "Develop companion diagnostic for PIK3CA mutation status",
+      "rationale": "ASCOLT trial showed benefit in PIK3CA-mutated tumors. Precision medicine approach increases therapeutic ratio.",
+      "timeline": "12-18 months",
+      "resources": "High (requires biomarker validation)"
+    },
+    {
+      "priority": 3,
+      "action": "Submit 505(b)(2) application for 'Colorectal Cancer Chemoprevention in Lynch Syndrome'",
+      "rationale": "CAPP2 data provides robust evidence for orphan indication with high unmet need.",
+      "timeline": "18-24 months",
+      "resources": "Moderate to High"
+    },
+    {
+      "priority": 4,
+      "action": "Pursue combination trials with immune checkpoint inhibitors",
+      "rationale": "Preclinical data suggests aspirin enhances anti-PD-1 efficacy. Novel mechanism for microsatellite-stable CRC.",
+      "timeline": "24-36 months",
+      "resources": "High (requires pharma partnership)"
+    }
+  ]
+}
